@@ -71,6 +71,9 @@ li h2{font-size:clamp(1.45rem,6.5vw,2rem);padding:.9rem .8rem}
 li p{font-size:.95rem;text-align:center}
 li a{font-size:.95rem;font-weight:600}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0b7a46">
 </head>
 <body>
 <main>
@@ -142,5 +145,6 @@ navigator.geolocation.getCurrentPosition(p=>{gps=[p.coords.latitude,p.coords.lon
 };
 langue("fr");
 </script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 </body>
 </html>
