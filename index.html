@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharmacies de garde</title>
+<meta name="claude:search" content="Liste des pharmacies de garde à Agadir pour une période donnée. On peut appeler chaque pharmacie ou chercher son itinéraire, et voir les numéros d’urgence.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f8f5;--card:#fff;--ink:#10241b;--mute:#52675c;--line:#cfe0d6;--green:#00754a;--on:#fff;--warn:#fff1c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1a14;--card:#13261d;--ink:#e8f3ed;--mute:#9db5a8;--line:#27433a;--green:#2fd08c;--on:#06140e;--warn:#4a3b08}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1a14;--card:#13261d;--ink:#e8f3ed;--mute:#9db5a8;--line:#27433a;--green:#2fd08c;--on:#06140e;--warn:#4a3b08}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Noto Sans Tifinagh",system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:1.25rem}
+h1{font-size:2.1rem;line-height:1.1;margin:.5rem 0;font-weight:800;display:flex;gap:.75rem;align-items:center}
+h1 i{flex:none;width:2.4rem;height:2.4rem;background:var(--green);clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+p{margin:.25rem 0;color:var(--mute)}
+.note{background:var(--warn);color:var(--ink);padding:.6rem .8rem;border-radius:.5rem;margin:1rem 0}
+label{font-weight:600;display:block}
+select,button{font:inherit;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink)}
+select{width:100%;margin-bottom:.75rem}
+.tabs{display:flex;gap:.5rem}
+.tabs button{flex:1;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--green);color:var(--on);border-color:var(--green);font-weight:600}
+ul{list-style:none;padding:0;margin:1rem 0}
+li{background:var(--card);border-inline-start:6px solid var(--green);padding:.9rem 1rem;margin-bottom:.75rem}
+h2{font-size:1.15rem;margin:0}
+a{color:var(--green);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<div class="tabs" id="langs"><button data-l="fr">Français</button><button data-l="ar" lang="ar">العربية</button><button data-l="zgh" lang="zgh">ⵜⴰⵛⵍⵃⵉⵜ</button></div>
+<h1><i aria-hidden="true"></i><span id="titre"></span></h1>
+<p id="date"></p>
+<p id="maj"></p>
+<p class="note" id="periode"></p>
+<button id="gps"></button>
+<p id="msg" role="status"></p>
+<label for="q" id="lq"></label>
+<select id="q"></select>
+<p id="approx"></p>
+<ul id="liste" aria-live="polite"></ul>
+<p id="urg"></p>
+</main>
+<script>
+const data=[
+["Palace","بالاس","Mag 07, résidence Petit Palace, secteur résidentiel, cité Suisse","0525-43-24-92"],
+["Al Hana","الهنا","Bd Haj Lahbib, en face du complexe Kheir-Eddine, près d’Itissalat Al Maghrib (Ihchech), Les Amicales","0528-22-88-94"],
+["Mekka","مكة","Imm. Ibn Zohr n° 21, quartier Sidi Youssef, en face du lycée technique Al Idrissi","0528-23-67-32"],
+["Aboussaid","أبو سعيد","Bd Abderrahim Bouabid (ex Al Hamra), imm. Zerktouni 22, à côté de Cristal Strass","0528-22-24-92"],
+["Al Fath","الفتح","En face de la Grande Mosquée, cité Dakhla","0528-23-95-95"],
+["Adoha","الضحى","Derrière Club Moving et la station Total, Hay Mohammadi","0528-23-85-95"],
+["Carrefour Sela","كارفور","Centre commercial Sela Park (Carrefour Adrar)","0528-28-85-87"],
+["Le Complexe","المركب","Hay Al Wifaq n° A/478, près du hammam Al Wifaq, Bensergao","0528-28-23-07"]];
+const $=id=>document.getElementById(id);
+const pos=[[30.42629,-9.59988],[30.42844,-9.58072],[30.40762,-9.58081],[30.41813,-9.56467],[30.41307,-9.55428],[30.43108,-9.56543],[30.38952,-9.51075],[30.39296,-9.56088]];
+data.forEach((d,i)=>d.push(pos[i]));
+const adr=["المحل رقم 07، إقامة بيتي بالاس، سيتي سويس","شارع الحاج الحبيب، أمام مركب خير الدين، قرب اتصالات المغرب (احشاش)، حي الموظفين","عمارة ابن زهر رقم 21، حي سيدي يوسف","شارع عبد الرحيم بوعبيد (الحمراء سابقا)، إقامة الزرقطوني رقم 22","أمام المسجد الكبير، حي الداخلة","خلف نادي موفينغ ومحطة طوطال، الحي المحمدي","المركز التجاري سيلا بارك (كارفور أدرار)","حي الوفاق رقم A/478، قرب حمام الوفاق، بنسركاو"];
+data.forEach((d,i)=>d.push(adr[i]));
+const T={
+fr:{titre:"Pharmacies de garde à Agadir",maj:"Liste mise à jour chaque samedi matin.",periode:"Garde du 26/12/2026 à 13h00 au 03/01/2027 à 09h00, jours fériés compris (zone A).",perime:"Cette liste est périmée. La nouvelle liste n’est pas encore en ligne.",gps:"Trouver la plus proche de moi",lq:"Ou choisissez votre quartier",choisir:"Choisir…",approx:"Distances approximatives à vol d’oiseau.",cherche:"Recherche de votre position…",ok:"Pharmacies classées selon votre position.",echec:"Position indisponible. Choisissez votre quartier.",ph:"Pharmacie",app:"Appeler",carte:"Voir sur Maps",proche:"La plus proche",q:["Cité Suisse","Les Amicales","Sidi Youssef","Secteur Abderrahim Bouabid","Cité Dakhla","Hay Mohammadi","Secteur Sela Park","Bensergao"],urg:["Protection civile","Police","Centre antipoison","Dentiste de garde (samedi et dimanche, 10h à 17h)"]},
+ar:{titre:"صيدليات الحراسة بأكادير",maj:"يتم تحديث اللائحة كل سبت صباحا.",periode:"الحراسة من 26/12/2026 على الساعة 13:00 إلى 03/01/2027 على الساعة 09:00، بما فيها أيام العطل (المنطقة A).",perime:"انتهت صلاحية هذه اللائحة. اللائحة الجديدة لم تنشر بعد.",gps:"ابحث عن أقرب صيدلية",lq:"أو اختر حيك",choisir:"اختر…",approx:"المسافات تقريبية وفي خط مستقيم.",cherche:"جاري تحديد موقعك…",ok:"تم ترتيب الصيدليات حسب موقعك.",echec:"تعذر تحديد الموقع. اختر حيك.",ph:"صيدلية",app:"اتصل",carte:"عرض على الخريطة",proche:"الأقرب",q:["سيتي سويس","حي الموظفين","سيدي يوسف","شارع عبد الرحيم بوعبيد","حي الداخلة","الحي المحمدي","سيلا بارك","بنسركاو"],urg:["الوقاية المدنية","الشرطة","مركز محاربة التسمم","طبيب الأسنان المداوم (السبت والأحد من 10 إلى 17)"]},
+zgh:{titre:"ⵜⵉⵃⵓⵏⴰ ⵏ ⵉⵙⴰⴼⴰⵔⵏ ⵏ ⵜⵏⵓⴱⵜ ⴳ ⴰⴳⴰⴷⵉⵔ",maj:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⵔ ⵜⵜⴱⴷⴰⵍ ⴽⵔⴰⵢⴳⴰⵜ ⴰⵙⵉⴹⵢⴰⵙ ⵚⵚⴱⴰⵃ.",periode:"ⵜⴰⵏⵓⴱⵜ: ⵣⴳ 26/12/2026 (13:00) ⴰⵔ 03/01/2027 (09:00). (Zone A)",perime:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⴷ ⵜⵣⵔⵉ.",gps:"ⴰⴼ ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",lq:"ⵏⵖⴷ ⵙⵜⵉ ⵍⵃⵓⵎⵜ ⵏⵏⴽ",choisir:"ⵙⵜⵉ…",approx:"ⵜⵉⵎⵣⵣⵓⵖⵉⵏ ⵙ ⵓⵇⵔⵔⴱ.",cherche:"ⴰⵔ ⵏⵙⵉⴳⴳⵉⵍ…",ok:"ⵜⵉⵃⵓⵏⴰ ⵜⵜⵓⵙⵎⴰⵍⴰⵏⵜ ⵙ ⵓⵇⵔⵔⴱ.",echec:"ⵓⵔ ⵏⵓⴼⵉ ⴰⴷⵖⴰⵔ ⵏⵏⴽ. ⵙⵜⵉ ⵍⵃⵓⵎⵜ.",ph:"ⵜⴰⵃⴰⵏⵓⵜ ⵏ ⵉⵙⴰⴼⴰⵔⵏ",app:"ⵖⵔ",carte:"ⵥⵔ ⴳ Maps",proche:"ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",urg:["Protection civile","Police","Centre antipoison","ⴰⴹⴱⵉⴱ ⵏ ⵜⵓⵖⵎⴰⵙ (10–17)"]}};
+T.zgh.q=T.fr.q;
+let L="fr",gps=null;
+const km=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos(a[0]*Math.PI/180))*111.2;
+function afficher(){
+const t=T[L],choix=$("q").value,moi=gps||pos[choix];
+const l=!moi?data:[...data].sort((x,y)=>km(moi,x[4])-km(moi,y[4]));
+$("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":t.proche+" : "}<bdi>${km(moi,c).toFixed(1)} km</bdi></strong></p>`:""}<h2>${t.ph} ${L==="ar"?ar:n}</h2><p>${L==="ar"?aa:`<bdi>${a}</bdi>`}</p><p><a href="tel:${tel.replaceAll("-","")}">${t.app} <bdi>${tel}</bdi></a></p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${c[0]},${c[1]}">${t.carte}</a></li>`).join("");
+}
+function langue(x){
+L=x;const t=T[x],r=document.documentElement;
+r.lang=x;r.dir=x==="ar"?"rtl":"ltr";document.title=t.titre;
+["titre","maj","periode","gps","lq","approx"].forEach(k=>$(k).textContent=t[k]);
+if(Date.now()>Date.parse("2027-01-03T09:00:00+01:00"))$("periode").textContent=t.perime;
+$("date").textContent=x==="zgh"?new Date().toLocaleDateString("fr-FR"):new Date().toLocaleDateString(x==="ar"?"ar-MA":"fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const v=$("q").value;$("q").replaceChildren(new Option(t.choisir,""),...t.q.map((n,i)=>new Option(n,i)));$("q").value=v;
+const nums=[["150","150"],["190","190"],["0537686464","05 37 68 64 64"],["0608111211","06 08 11 12 11"]];
+$("urg").innerHTML=t.urg.map((n,i)=>`${n} : <a href="tel:${nums[i][0]}"><bdi>${nums[i][1]}</bdi></a>`).join("<br>");
+$("msg").textContent=gps?t.ok:"";
+document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===x));
+afficher();
+}
+document.querySelectorAll("#langs button").forEach(b=>b.onclick=()=>langue(b.dataset.l));
+$("q").onchange=()=>{gps=null;$("msg").textContent="";afficher()};
+$("gps").onclick=()=>{
+const echec=()=>$("msg").textContent=T[L].echec;
+if(!navigator.geolocation)return echec();
+$("msg").textContent=T[L].cherche;
+navigator.geolocation.getCurrentPosition(p=>{gps=[p.coords.latitude,p.coords.longitude];$("q").value="";$("msg").textContent=T[L].ok;afficher()},echec,{timeout:10000});
+};
+langue("fr");
+</script>
+</body>
+</html>
