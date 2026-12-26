@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pharmacies de garde</title>
 <meta name="claude:search" content="Liste des pharmacies de garde à Agadir pour une période donnée. On peut appeler chaque pharmacie ou chercher son itinéraire, et voir les numéros d’urgence.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Cairo:wght@400;600;800&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f3f8f5;--card:#fff;--ink:#10241b;--mute:#52675c;--line:#cfe0d6;--green:#00754a;--on:#fff;--warn:#fff1c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1a14;--card:#13261d;--ink:#e8f3ed;--mute:#9db5a8;--line:#27433a;--green:#2fd08c;--on:#06140e;--warn:#4a3b08}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0c1a14;--card:#13261d;--ink:#e8f3ed;--mute:#9db5a8;--line:#27433a;--green:#2fd08c;--on:#06140e;--warn:#4a3b08}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Noto Sans Tifinagh",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",Cairo,"Noto Sans Tifinagh",system-ui,sans-serif}
 main{max-width:40rem;margin:auto;padding:1.25rem}
 h1{font-size:2.1rem;line-height:1.1;margin:.5rem 0;font-weight:800;display:flex;gap:.75rem;align-items:center}
 h1 i{flex:none;width:2.4rem;height:2.4rem;background:var(--green);clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
@@ -28,12 +28,55 @@ ul{list-style:none;padding:0;margin:1rem 0}
 li{background:var(--card);border-inline-start:6px solid var(--green);padding:.9rem 1rem;margin-bottom:.75rem}
 h2{font-size:1.15rem;margin:0}
 a{color:var(--green);font-weight:600}
+/* Design verre, vert clair */
+:root,:root[data-theme]{--green:#34d399;--on:#04291a}
+:root{--glass:rgba(255,255,255,.62);--edge:#fff;--shadow:0 10px 30px rgba(6,95,70,.12);--a:#a7f3d0;--b:#bae6fd;--name:#065f46;--head:linear-gradient(135deg,#a7f3d0,#d1fae5)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.14);--shadow:0 10px 30px rgba(0,0,0,.4);--a:#065f46;--b:#164e63;--name:#a7f3d0;--head:linear-gradient(135deg,rgba(52,211,153,.28),rgba(52,211,153,.08))}}
+body{min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 0 0,var(--a),transparent 50%),radial-gradient(circle at 100% 45%,var(--b),transparent 45%),radial-gradient(circle at 20% 100%,var(--a),transparent 45%),var(--bg)}
+h1{font-size:1.75rem;margin-top:1.25rem}
+li,.tabs,select,#urg,.note{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-radius:1rem}
+.note{border-inline-start:4px solid #f59e0b;font-size:.95rem}
+.tabs{padding:.3rem;border-radius:3rem}
+.tabs button{border:0;background:transparent;border-radius:3rem;padding:.55rem}
+#gps{width:100%;margin-bottom:1rem;border:0;border-radius:3rem;padding:.9rem;background:var(--green);color:var(--on);font-weight:800;box-shadow:var(--shadow);cursor:pointer}
+li{display:flex;flex-wrap:wrap;gap:.6rem;padding:.6rem .6rem 1rem;border-radius:1.5rem;margin-bottom:1.1rem}
+li h2,li p{flex:0 0 100%;margin:0;padding:0 .5rem}
+li h2{order:-1;background:var(--head);color:var(--name);border-radius:1.1rem;padding:1.1rem .8rem;text-align:center;font-size:clamp(1.7rem,8vw,2.3rem);line-height:1.15;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+li p:has(a){flex:1 1 100%}
+li a{display:block;text-align:center;text-decoration:none;border-radius:3rem;padding:.75rem;border:1.5px solid var(--green);color:var(--name)}
+li>a{flex:1}
+li a[href^="tel:"]{background:var(--green);color:var(--on);font-weight:800}
+#urg{padding:1rem 1.2rem;line-height:2.1}
+#urg a{color:var(--name)}
+/* Signe + et icônes */
+h1 i{clip-path:none;width:3rem;height:3rem;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 16px rgba(5,150,105,.45);background:linear-gradient(#fff,#fff) center/58% 20% no-repeat,linear-gradient(#fff,#fff) center/20% 58% no-repeat,linear-gradient(135deg,#34d399,#059669)}
+li a[href^="tel:"]::before{content:"📞";margin-inline-end:.45rem}
+li>a::before{content:"";display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;margin-inline-end:.4rem;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1C7.6 1 4 4.5 4 8.9 4 14 12 23 12 23s8-9 8-14.1C20 4.500 16.4 1 12 1zm0 4.300a3.600 3.600 0 1 1 0 7.200 3.600 3.600 0 0 1 0-7.200z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1C7.6 1 4 4.5 4 8.9 4 14 12 23 12 23s8-9 8-14.1C20 4.500 16.4 1 12 1zm0 4.300a3.600 3.600 0 1 1 0 7.200 3.600 3.600 0 0 1 0-7.200z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Logo */
+.logo{width:11rem;height:11rem;margin:1.25rem auto .5rem;padding:.9rem;border-radius:50%;background:#fff;box-shadow:var(--shadow)}
+.logo svg{display:block;width:100%;height:100%}
+h1{justify-content:center;text-align:center;text-transform:uppercase;font-weight:800;color:var(--name)}
+:root:not([lang="ar"]) h1{letter-spacing:.08em}
+/* Finitions */
+main{padding:1rem}
+.logo{width:9rem;height:9rem;margin-top:.75rem}
+h1{font-size:1.5rem;line-height:1.3;margin:.75rem 0 .25rem}
+:root:not([lang="ar"]) h1{letter-spacing:.03em}
+#date,#maj{text-align:center;font-size:.9rem}
+#date{font-weight:600;color:var(--name)}
+.note{text-align:center;font-size:.88rem;padding:.75rem 1rem}
+li{box-shadow:0 14px 34px rgba(6,95,70,.16)}
+li h2{font-size:clamp(1.45rem,6.5vw,2rem);padding:.9rem .8rem}
+li p{font-size:.95rem;text-align:center}
+li a{font-size:.95rem;font-weight:600}
 </style>
 </head>
 <body>
 <main>
 <div class="tabs" id="langs"><button data-l="fr">Français</button><button data-l="ar" lang="ar">العربية</button><button data-l="zgh" lang="zgh">ⵜⴰⵛⵍⵃⵉⵜ</button></div>
-<h1><i aria-hidden="true"></i><span id="titre"></span></h1>
+<div class="logo"><svg viewBox="124 41 632 582" role="img" aria-label="Coupe d’Hygie"><svg x="124.5" y="41.5" width="631" height="581" viewBox="0 0 200 184"><g opacity="0.75" transform="translate(100 100) scale(1.3) translate(-100 -112)"><path fill="#0b7a46" d="M44 86H156C150 109 128 119 105 121V160C113 162 126 164 132 174H68C74 164 87 162 95 160V121C72 119 50 109 44 86Z"/><path fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" d="M86 60C104 40 138 50 131 72C124 92 80 90 80 110C80 128 122 128 120 142C118 152 106 153 100 160"/><path fill="none" stroke="#0b7a46" stroke-width="10" stroke-linecap="round" d="M86 60C104 40 138 50 131 72C124 92 80 90 80 110C80 128 122 128 120 142C118 152 106 153 100 160"/><path fill="#0b7a46" d="M92 60C86 73 70 73 61 63C68 49 85 47 94 53Z"/><circle cx="76" cy="59" r="2.6" fill="#fff"/><path fill="none" stroke="#0b7a46" stroke-width="2.5" stroke-linecap="round" d="M61 63L51 66M53 65L50 71"/></g></svg></svg></div>
+<h1><span id="titre"></span></h1>
 <p id="date"></p>
 <p id="maj"></p>
 <p class="note" id="periode"></p>
@@ -54,22 +97,26 @@ const data=[
 ["Al Fath","الفتح","En face de la Grande Mosquée, cité Dakhla","0528-23-95-95"],
 ["Adoha","الضحى","Derrière Club Moving et la station Total, Hay Mohammadi","0528-23-85-95"],
 ["Carrefour Sela","كارفور","Centre commercial Sela Park (Carrefour Adrar)","0528-28-85-87"],
-["Le Complexe","المركب","Hay Al Wifaq n° A/478, près du hammam Al Wifaq, Bensergao","0528-28-23-07"]];
+["Le Complexe","المركب","Hay Al Wifaq n° A/478, près du hammam Al Wifaq, Bensergao","0528-28-23-07"],
+["Leghzaoui","الغزاوي","Mag 62, imm. 47 Attadamoune 2, cité Salam","0525-63-46-14"],
+["Alma Vita","ألما فيتا","N°8, imm. Atlas Manazil I, bd Al Mahdi Ben Abboud, en face d’Al Masjid Al Kabir, Hay El Houda","0528-32-33-77"],
+["Al Walidayne","الوالدين","Quartier El Hajeb, bloc 10, rue 25 n° 2, Tikiouine","0528-28-89-71"]];
 const $=id=>document.getElementById(id);
-const pos=[[30.42629,-9.59988],[30.42844,-9.58072],[30.40762,-9.58081],[30.41813,-9.56467],[30.41307,-9.55428],[30.43108,-9.56543],[30.38952,-9.51075],[30.39296,-9.56088]];
+const pos=[[30.42629,-9.59988],[30.42844,-9.58072],[30.40762,-9.58081],[30.41813,-9.56467],[30.41307,-9.55428],[30.43108,-9.56543],[30.38952,-9.51075],[30.39296,-9.56088],[30.39074,-9.54555],[30.39908,-9.53937],[30.37318,-9.48848]];
 data.forEach((d,i)=>d.push(pos[i]));
-const adr=["المحل رقم 07، إقامة بيتي بالاس، سيتي سويس","شارع الحاج الحبيب، أمام مركب خير الدين، قرب اتصالات المغرب (احشاش)، حي الموظفين","عمارة ابن زهر رقم 21، حي سيدي يوسف","شارع عبد الرحيم بوعبيد (الحمراء سابقا)، إقامة الزرقطوني رقم 22","أمام المسجد الكبير، حي الداخلة","خلف نادي موفينغ ومحطة طوطال، الحي المحمدي","المركز التجاري سيلا بارك (كارفور أدرار)","حي الوفاق رقم A/478، قرب حمام الوفاق، بنسركاو"];
+const adr=["المحل رقم 07، إقامة بيتي بالاس، سيتي سويس","شارع الحاج الحبيب، أمام مركب خير الدين، قرب اتصالات المغرب (احشاش)، حي الموظفين","عمارة ابن زهر رقم 21، حي سيدي يوسف","شارع عبد الرحيم بوعبيد (الحمراء سابقا)، إقامة الزرقطوني رقم 22","أمام المسجد الكبير، حي الداخلة","خلف نادي موفينغ ومحطة طوطال، الحي المحمدي","المركز التجاري سيلا بارك (كارفور أدرار)","حي الوفاق رقم A/478، قرب حمام الوفاق، بنسركاو","عمارة 47 التضامن 2، حي السلام","رقم 8، عمارة أطلس المنازل 1، شارع المهدي بن عبود، أمام المسجد الكبير، الهدى","حي الحاجب، ب 10 زنقة 25 رقم 2، تكيوين"];
 data.forEach((d,i)=>d.push(adr[i]));
 const T={
-fr:{titre:"Pharmacies de garde à Agadir",maj:"Liste mise à jour chaque samedi matin.",periode:"Garde du 26/12/2026 à 13h00 au 03/01/2027 à 09h00, jours fériés compris (zone A).",perime:"Cette liste est périmée. La nouvelle liste n’est pas encore en ligne.",gps:"Trouver la plus proche de moi",lq:"Ou choisissez votre quartier",choisir:"Choisir…",approx:"Distances approximatives à vol d’oiseau.",cherche:"Recherche de votre position…",ok:"Pharmacies classées selon votre position.",echec:"Position indisponible. Choisissez votre quartier.",ph:"Pharmacie",app:"Appeler",carte:"Voir sur Maps",proche:"La plus proche",q:["Cité Suisse","Les Amicales","Sidi Youssef","Secteur Abderrahim Bouabid","Cité Dakhla","Hay Mohammadi","Secteur Sela Park","Bensergao"],urg:["Protection civile","Police","Centre antipoison","Dentiste de garde (samedi et dimanche, 10h à 17h)"]},
-ar:{titre:"صيدليات الحراسة بأكادير",maj:"يتم تحديث اللائحة كل سبت صباحا.",periode:"الحراسة من 26/12/2026 على الساعة 13:00 إلى 03/01/2027 على الساعة 09:00، بما فيها أيام العطل (المنطقة A).",perime:"انتهت صلاحية هذه اللائحة. اللائحة الجديدة لم تنشر بعد.",gps:"ابحث عن أقرب صيدلية",lq:"أو اختر حيك",choisir:"اختر…",approx:"المسافات تقريبية وفي خط مستقيم.",cherche:"جاري تحديد موقعك…",ok:"تم ترتيب الصيدليات حسب موقعك.",echec:"تعذر تحديد الموقع. اختر حيك.",ph:"صيدلية",app:"اتصل",carte:"عرض على الخريطة",proche:"الأقرب",q:["سيتي سويس","حي الموظفين","سيدي يوسف","شارع عبد الرحيم بوعبيد","حي الداخلة","الحي المحمدي","سيلا بارك","بنسركاو"],urg:["الوقاية المدنية","الشرطة","مركز محاربة التسمم","طبيب الأسنان المداوم (السبت والأحد من 10 إلى 17)"]},
-zgh:{titre:"ⵜⵉⵃⵓⵏⴰ ⵏ ⵉⵙⴰⴼⴰⵔⵏ ⵏ ⵜⵏⵓⴱⵜ ⴳ ⴰⴳⴰⴷⵉⵔ",maj:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⵔ ⵜⵜⴱⴷⴰⵍ ⴽⵔⴰⵢⴳⴰⵜ ⴰⵙⵉⴹⵢⴰⵙ ⵚⵚⴱⴰⵃ.",periode:"ⵜⴰⵏⵓⴱⵜ: ⵣⴳ 26/12/2026 (13:00) ⴰⵔ 03/01/2027 (09:00). (Zone A)",perime:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⴷ ⵜⵣⵔⵉ.",gps:"ⴰⴼ ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",lq:"ⵏⵖⴷ ⵙⵜⵉ ⵍⵃⵓⵎⵜ ⵏⵏⴽ",choisir:"ⵙⵜⵉ…",approx:"ⵜⵉⵎⵣⵣⵓⵖⵉⵏ ⵙ ⵓⵇⵔⵔⴱ.",cherche:"ⴰⵔ ⵏⵙⵉⴳⴳⵉⵍ…",ok:"ⵜⵉⵃⵓⵏⴰ ⵜⵜⵓⵙⵎⴰⵍⴰⵏⵜ ⵙ ⵓⵇⵔⵔⴱ.",echec:"ⵓⵔ ⵏⵓⴼⵉ ⴰⴷⵖⴰⵔ ⵏⵏⴽ. ⵙⵜⵉ ⵍⵃⵓⵎⵜ.",ph:"ⵜⴰⵃⴰⵏⵓⵜ ⵏ ⵉⵙⴰⴼⴰⵔⵏ",app:"ⵖⵔ",carte:"ⵥⵔ ⴳ Maps",proche:"ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",urg:["Protection civile","Police","Centre antipoison","ⴰⴹⴱⵉⴱ ⵏ ⵜⵓⵖⵎⴰⵙ (10–17)"]}};
+fr:{titre:"Pharmacies de garde à Agadir",maj:"Liste mise à jour chaque samedi matin.",periode:"Garde du 26/12/2026 à 13h00 au 03/01/2027 à 09h00, jours fériés compris (zone A). Salam, El Houda et Tikiouine : jusqu’au 02/01/2027 à 09h00.",perime:"Cette liste est périmée. La nouvelle liste n’est pas encore en ligne.",gps:"Trouver la plus proche de moi",lq:"Ou choisissez votre quartier",choisir:"Choisir…",approx:"Distances approximatives à vol d’oiseau.",cherche:"Recherche de votre position…",ok:"Pharmacies classées selon votre position.",echec:"Position indisponible. Choisissez votre quartier.",ph:"Pharmacie",app:"Appeler",carte:"Localisation sur Maps",proche:"La plus proche",q:["Cité Suisse","Les Amicales","Sidi Youssef","Secteur Abderrahim Bouabid","Cité Dakhla","Hay Mohammadi","Secteur Sela Park","Bensergao","Cité Salam","Hay El Houda","Tikiouine"],urg:["Protection civile","Police","Centre antipoison","Dentiste de garde (samedi et dimanche, 10h à 17h)"]},
+ar:{titre:"صيدليات الحراسة بأكادير",maj:"يتم تحديث اللائحة كل سبت صباحا.",periode:"الحراسة من 26/12/2026 على الساعة 13:00 إلى 03/01/2027 على الساعة 09:00، بما فيها أيام العطل (المنطقة A). السلام والهدى وتيكيوين: إلى 02/01/2027 على الساعة 09:00.",perime:"انتهت صلاحية هذه اللائحة. اللائحة الجديدة لم تنشر بعد.",gps:"ابحث عن أقرب صيدلية",lq:"أو اختر حيك",choisir:"اختر…",approx:"المسافات تقريبية وفي خط مستقيم.",cherche:"جاري تحديد موقعك…",ok:"تم ترتيب الصيدليات حسب موقعك.",echec:"تعذر تحديد الموقع. اختر حيك.",ph:"صيدلية",app:"اتصل",carte:"الموقع على الخريطة",proche:"الأقرب",q:["سيتي سويس","حي الموظفين","سيدي يوسف","شارع عبد الرحيم بوعبيد","حي الداخلة","الحي المحمدي","سيلا بارك","بنسركاو","حي السلام","حي الهدى","تيكيوين"],urg:["الوقاية المدنية","الشرطة","مركز محاربة التسمم","طبيب الأسنان المداوم (السبت والأحد من 10 إلى 17)"]},
+zgh:{titre:"ⵜⵉⵃⵓⵏⴰ ⵏ ⵉⵙⴰⴼⴰⵔⵏ ⵏ ⵜⵏⵓⴱⵜ ⴳ ⴰⴳⴰⴷⵉⵔ",maj:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⵔ ⵜⵜⴱⴷⴰⵍ ⴽⵔⴰⵢⴳⴰⵜ ⴰⵙⵉⴹⵢⴰⵙ ⵚⵚⴱⴰⵃ.",periode:"ⵜⴰⵏⵓⴱⵜ: ⵣⴳ 26/12/2026 (13:00) ⴰⵔ 03/01/2027 (09:00). (Zone A). Salam, El Houda, Tikiouine: ⴰⵔ 02/01/2027 (09:00).",perime:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⴷ ⵜⵣⵔⵉ.",gps:"ⴰⴼ ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",lq:"ⵏⵖⴷ ⵙⵜⵉ ⵍⵃⵓⵎⵜ ⵏⵏⴽ",choisir:"ⵙⵜⵉ…",approx:"ⵜⵉⵎⵣⵣⵓⵖⵉⵏ ⵙ ⵓⵇⵔⵔⴱ.",cherche:"ⴰⵔ ⵏⵙⵉⴳⴳⵉⵍ…",ok:"ⵜⵉⵃⵓⵏⴰ ⵜⵜⵓⵙⵎⴰⵍⴰⵏⵜ ⵙ ⵓⵇⵔⵔⴱ.",echec:"ⵓⵔ ⵏⵓⴼⵉ ⴰⴷⵖⴰⵔ ⵏⵏⴽ. ⵙⵜⵉ ⵍⵃⵓⵎⵜ.",ph:"ⵜⴰⵃⴰⵏⵓⵜ ⵏ ⵉⵙⴰⴼⴰⵔⵏ",app:"ⵖⵔ",carte:"ⵥⵔ ⴳ Maps",proche:"ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",urg:["Protection civile","Police","Centre antipoison","ⴰⴹⴱⵉⴱ ⵏ ⵜⵓⵖⵎⴰⵙ (10–17)"]}};
 T.zgh.q=T.fr.q;
 let L="fr",gps=null;
 const km=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos(a[0]*Math.PI/180))*111.2;
 function afficher(){
 const t=T[L],choix=$("q").value,moi=gps||pos[choix];
-const l=!moi?data:[...data].sort((x,y)=>km(moi,x[4])-km(moi,y[4]));
+const actifs=data.filter((d,i)=>i<8||Date.now()<Date.parse("2027-01-02T09:00:00+00:00"));
+const l=!moi?actifs:[...actifs].sort((x,y)=>km(moi,x[4])-km(moi,y[4]));
 $("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":t.proche+" : "}<bdi>${km(moi,c).toFixed(1)} km</bdi></strong></p>`:""}<h2>${t.ph} ${L==="ar"?ar:n}</h2><p>${L==="ar"?aa:`<bdi>${a}</bdi>`}</p><p><a href="tel:${tel.replaceAll("-","")}">${t.app} <bdi>${tel}</bdi></a></p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${c[0]},${c[1]}">${t.carte}</a></li>`).join("");
 }
 function langue(x){
