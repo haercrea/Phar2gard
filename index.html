@@ -82,11 +82,13 @@ li a{font-size:.95rem;font-weight:600}
 .rep img{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #047857;box-sizing:border-box;box-shadow:0 2px 6px #0006}
 .rep span{position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#047857;color:#fff;font:700 11px/1.5 sans-serif;padding:0 6px;border-radius:8px}
 #info[hidden]{display:none}
-.loin .rep span{display:none}
+.rep i{font-style:normal}
+.loin .rep i,.loin .rep span:not(:has(b)){display:none}
 #nums,#approx{display:none}
 li>a{flex:1 1 9rem;display:flex;align-items:center;justify-content:center;font-size:.85rem}
 li>a.iti{background:#047857;border-color:#047857;color:#fff}
 li>a.iti::before{content:"➤";-webkit-mask:none;mask:none;background:none;width:auto;height:auto}
+#gmap .moi{border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,.35);box-sizing:border-box}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -156,16 +158,15 @@ if(!map){map=Lf.map("gmap");map.on("zoomend",()=>$("gmap").classList.toggle("loi
 couche.clearLayers();
 const m=l.map(d=>{const nom=t.ph+" "+(L==="ar"?d[1]:d[0]);
 const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Pharmacie "+d[0]+" Agadir")}&query_place_id=${PID.get(d[0])}`;
-return Lf.marker(d[4],{title:nom,icon:Lf.divIcon({className:"rep",iconSize:[36,36],iconAnchor:[18,18],html:`<img src="icon-192.png" alt=""><span>${L==="ar"?d[1]:d[0]}</span>`})}).bindPopup(`<strong>${nom}</strong><br><a href="tel:${d[3].replaceAll("-","")}">📞 ${d[3]}</a>`).on("click",()=>window.open(url,"_blank","noopener")).addTo(couche)});
+return Lf.marker(d[4],{title:nom,icon:Lf.divIcon({className:"rep",iconSize:[36,36],iconAnchor:[18,18],html:`<img src="icon-192.png" alt=""><span><i>${L==="ar"?d[1]:d[0]}</i>${gps||pos[$("q").value]?`<b> <bdi>${km(gps||pos[$("q").value],d[4]).toFixed(1)} km</bdi></b>`:""}</span>`})}).bindPopup(`<strong>${nom}</strong><br><a href="tel:${d[3].replaceAll("-","")}">📞 ${d[3]}</a>`).on("click",()=>window.open(url,"_blank","noopener")).addTo(couche)});
 if(gps){Lf.circle(gps,{radius:prec,color:"#2563eb",weight:1,fillOpacity:.12,interactive:false}).addTo(couche);
-Lf.circleMarker(gps,{radius:9,color:"#fff",weight:3,fillColor:"#2563eb",fillOpacity:1}).bindTooltip(L==="ar"?"أنت هنا":"Vous êtes ici",{permanent:true,direction:"top"}).addTo(couche)}
+Lf.marker(gps,{zIndexOffset:1000,icon:Lf.divIcon({className:"moi",iconSize:[22,22]})}).bindTooltip(L==="ar"?"أنت هنا":"Vous êtes ici",{permanent:true,direction:"top"}).addTo(couche)}
 l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=L==="ar"?d[1]:d[0];b.onclick=()=>{map.setView(d[4],16);m[i].openPopup();$("gmap").scrollIntoView({behavior:"smooth",block:"center"})};n.append(b)});
 const moi=gps||pos[$("q").value];
 if(!l.length)return;
 if(!moi){map.fitBounds(l.map(d=>d[4]),{padding:[30,30]});return}
 Lf.polyline([moi,l[0][4]],{color:"#2563eb",weight:4,dashArray:"6 8"}).addTo(couche);
-map.fitBounds([moi,l[0][4]],{padding:[60,60],maxZoom:16,animate:false});
-m[0].openPopup();
+map.fitBounds([moi,...l.map(d=>d[4])],{padding:[30,30],animate:false});
 $("gmap").scrollIntoView({behavior:"smooth",block:"center"});
 }
 function langue(x){
@@ -196,6 +197,8 @@ gps=[p.coords.latitude,p.coords.longitude];$("q").value="";$("msg").textContent=
 const id=veille;setTimeout(()=>{if(veille===id){stop();if(best===Infinity)echec()}},25000);
 };
 langue("fr");
+// position affichée dès l’ouverture si elle est déjà autorisée
+navigator.permissions?.query({name:"geolocation"}).then(r=>{if(r.state==="granted")$("gps").click()});
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 </body>
