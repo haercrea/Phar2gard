@@ -72,10 +72,10 @@ li p{font-size:.95rem;text-align:center}
 li a{font-size:.95rem;font-weight:600}
 /* Google Maps intégré */
 #nums{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.75rem}
-#nums button{width:2.4rem;height:2.4rem;padding:0;border-radius:50%;border:2px solid var(--green);background:var(--glass);color:var(--name);font-weight:800}
+#nums button{padding:.45rem .85rem;border-radius:3rem;border:2px solid var(--green);background:var(--glass);color:var(--name);font-weight:800}
 #nums button[aria-pressed="true"]{background:var(--green);color:var(--on)}
-#info{text-align:center;margin:.5rem 0}
-#gmap{width:100%;height:20rem;border:0;border-radius:1rem;box-shadow:var(--shadow)}
+#info{text-align:center;margin:.6rem 0 0;padding:.7rem;background:var(--green);color:var(--on);font-size:1.15rem;border-radius:1rem 1rem 0 0}
+#gmap{display:block;width:100%;height:20rem;border:0;border-radius:0 0 1rem 1rem;box-shadow:var(--shadow)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -116,6 +116,7 @@ const data=[
 const $=id=>document.getElementById(id);
 const pos=[[30.42629,-9.59988],[30.42844,-9.58072],[30.40762,-9.58081],[30.41813,-9.56467],[30.41307,-9.55428],[30.43108,-9.56543],[30.38952,-9.51075],[30.39296,-9.56088],[30.39074,-9.54555],[30.39908,-9.53937],[30.37318,-9.48848]];
 data.forEach((d,i)=>d.push(pos[i]));
+const PID=new Map(data.map((d,i)=>[d[0],["ChIJhw30xq-3sw0RzxEeczsWPKg", "ChIJQ6Wmh2e2sw0REg0PnNZdkKc", "ChIJsbiL5FK2sw0R3SI1RAcK44s", "ChIJ6dzCKji2sw0R958pdSNeNz0", "ChIJ98cjdS62sw0RM1jC2pUrBqY", "ChIJdY2qExW2sw0RdrCjfXZCPr8", "ChIJOz3zWYXJsw0RKaUZ8llKWTo", "ChIJY8Nv2NG3sw0RcRqhUSOjwKo", "ChIJwxOPU9-3sw0Rm6VBefozxoo", "ChIJze-4zCjIsw0REIaM_QHKyTw", "ChIJWceFRJvIsw0RyBuL4qwdw58"][i]]));
 const adr=["المحل رقم 07، إقامة بيتي بالاس، سيتي سويس","شارع الحاج الحبيب، أمام مركب خير الدين، قرب اتصالات المغرب (احشاش)، حي الموظفين","عمارة ابن زهر رقم 21، حي سيدي يوسف","شارع عبد الرحيم بوعبيد (الحمراء سابقا)، إقامة الزرقطوني رقم 22","أمام المسجد الكبير، حي الداخلة","خلف نادي موفينغ ومحطة طوطال، الحي المحمدي","المركز التجاري سيلا بارك (كارفور أدرار)","حي الوفاق رقم A/478، قرب حمام الوفاق، بنسركاو","عمارة 47 التضامن 2، حي السلام","رقم 8، عمارة أطلس المنازل 1، شارع المهدي بن عبود، أمام المسجد الكبير، الهدى","حي الحاجب، ب 10 زنقة 25 رقم 2، تكيوين"];
 data.forEach((d,i)=>d.push(adr[i]));
 const T={
@@ -123,21 +124,22 @@ fr:{titre:"Pharmacies de garde à Agadir",maj:"Liste mise à jour chaque samedi 
 ar:{titre:"صيدليات الحراسة بأكادير",maj:"يتم تحديث اللائحة كل سبت صباحا.",periode:"الحراسة من 26/12/2026 على الساعة 13:00 إلى 03/01/2027 على الساعة 09:00، بما فيها أيام العطل (المنطقة A). السلام والهدى وتيكيوين: إلى 02/01/2027 على الساعة 09:00.",perime:"انتهت صلاحية هذه اللائحة. اللائحة الجديدة لم تنشر بعد.",gps:"ابحث عن أقرب صيدلية",lq:"أو اختر حيك",choisir:"اختر…",approx:"المسافات تقريبية وفي خط مستقيم.",cherche:"جاري تحديد موقعك…",ok:"تم ترتيب الصيدليات حسب موقعك.",echec:"تعذر تحديد الموقع. اختر حيك.",ph:"صيدلية",app:"اتصل",carte:"الموقع على الخريطة",proche:"الأقرب",q:["سيتي سويس","حي الموظفين","سيدي يوسف","شارع عبد الرحيم بوعبيد","حي الداخلة","الحي المحمدي","سيلا بارك","بنسركاو","حي السلام","حي الهدى","تيكيوين"],urg:["الوقاية المدنية","الشرطة","مركز محاربة التسمم","طبيب الأسنان المداوم (السبت والأحد من 10 إلى 17)"]},
 zgh:{titre:"ⵜⵉⵃⵓⵏⴰ ⵏ ⵉⵙⴰⴼⴰⵔⵏ ⵏ ⵜⵏⵓⴱⵜ ⴳ ⴰⴳⴰⴷⵉⵔ",maj:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⵔ ⵜⵜⴱⴷⴰⵍ ⴽⵔⴰⵢⴳⴰⵜ ⴰⵙⵉⴹⵢⴰⵙ ⵚⵚⴱⴰⵃ.",periode:"ⵜⴰⵏⵓⴱⵜ: ⵣⴳ 26/12/2026 (13:00) ⴰⵔ 03/01/2027 (09:00). (Zone A). Salam, El Houda, Tikiouine: ⴰⵔ 02/01/2027 (09:00).",perime:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⴷ ⵜⵣⵔⵉ.",gps:"ⴰⴼ ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",lq:"ⵏⵖⴷ ⵙⵜⵉ ⵍⵃⵓⵎⵜ ⵏⵏⴽ",choisir:"ⵙⵜⵉ…",approx:"ⵜⵉⵎⵣⵣⵓⵖⵉⵏ ⵙ ⵓⵇⵔⵔⴱ.",cherche:"ⴰⵔ ⵏⵙⵉⴳⴳⵉⵍ…",ok:"ⵜⵉⵃⵓⵏⴰ ⵜⵜⵓⵙⵎⴰⵍⴰⵏⵜ ⵙ ⵓⵇⵔⵔⴱ.",echec:"ⵓⵔ ⵏⵓⴼⵉ ⴰⴷⵖⴰⵔ ⵏⵏⴽ. ⵙⵜⵉ ⵍⵃⵓⵎⵜ.",ph:"ⵜⴰⵃⴰⵏⵓⵜ ⵏ ⵉⵙⴰⴼⴰⵔⵏ",app:"ⵖⵔ",carte:"ⵥⵔ ⴳ Maps",proche:"ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",urg:["Protection civile","Police","Centre antipoison","ⴰⴹⴱⵉⴱ ⵏ ⵜⵓⵖⵎⴰⵙ (10–17)"]}};
 T.zgh.q=T.fr.q;
+[["Talborjt","تالبرجت",30.42308,-9.59378],["Charaf","حي الشرف",30.43184,-9.59100],["Founty","فونتي",30.39607,-9.59239],["Cité Al Massira","حي المسيرة",30.41010,-9.56665],["Al Qods","حي القدس",30.41662,-9.55553],["Cité Tilila","تيليلا",30.39608,-9.51451],["Cité Adrar","حي أدرار",30.39119,-9.50339],["Anza","أنزا",30.45431,-9.65362],["Bouargane","بوركان",30.42457,-9.56387],["Amsernat","أمسرنات",30.41519,-9.57500],["Cité Iligh","حي إليغ",30.44061,-9.58821],["Al Wifaq","حي الوفاق",30.39320,-9.56370],["Al Farah","حي الفرح",30.39810,-9.56250],["Haut Founty","فونتي العليا",30.39944,-9.57817],["Tassila","تاسيلا",30.38956,-9.52563],["Battoir","الباطوار",30.41228,-9.58543],["Islane","إسلان",30.43626,-9.56418]].forEach(([f,a,la,lo])=>{T.fr.q.push(f);T.ar.q.push(a);pos.push([la,lo])});
 let L="fr",gps=null;
 const km=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos(a[0]*Math.PI/180))*111.2;
 function afficher(){
 const t=T[L],choix=$("q").value,moi=gps||pos[choix];
 const actifs=data.filter((d,i)=>i<8||Date.now()<Date.parse("2027-01-02T09:00:00+00:00"));
 const l=!moi?actifs:[...actifs].sort((x,y)=>km(moi,x[4])-km(moi,y[4]));
-$("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":t.proche+" : "}<bdi>${km(moi,c).toFixed(1)} km</bdi></strong></p>`:""}<h2>${t.ph} ${L==="ar"?ar:n}</h2><p>${L==="ar"?aa:`<bdi>${a}</bdi>`}</p><p><a href="tel:${tel.replaceAll("-","")}">${t.app} <bdi>${tel}</bdi></a></p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${c[0]},${c[1]}">${t.carte}</a></li>`).join("");
+$("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":t.proche+" : "}<bdi>${km(moi,c).toFixed(1)} km</bdi></strong></p>`:""}<h2>${t.ph} ${L==="ar"?ar:n}</h2><p>${L==="ar"?aa:`<bdi>${a}</bdi>`}</p><p><a href="tel:${tel.replaceAll("-","")}">${t.app} <bdi>${tel}</bdi></a></p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Pharmacie "+n+" Agadir")}&query_place_id=${PID.get(n)}">${t.carte}</a></li>`).join("");
 carte(l);
 }
 function carte(l){
 const n=$("nums"),t=T[L];n.innerHTML="";
 const voir=i=>{const d=l[i],c=d[4];[...n.children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
-$("info").innerHTML=`<strong>${i+1}. ${t.ph} ${L==="ar"?d[1]:d[0]}</strong>`;
+$("info").innerHTML=`<strong>📍 ${t.ph} ${L==="ar"?d[1]:d[0]}</strong>`;
 const u=`https://maps.google.com/maps?q=${c[0]},${c[1]}&z=16&hl=${L==="ar"?"ar":"fr"}&output=embed`;if($("gmap").getAttribute("src")!==u)$("gmap").src=u};
-l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=i+1;b.setAttribute("aria-label",t.ph+" "+d[0]);b.onclick=()=>voir(i);n.append(b)});
+l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=L==="ar"?d[1]:d[0];b.onclick=()=>voir(i);n.append(b)});
 if(l.length)voir(0);
 }
 function langue(x){
@@ -146,7 +148,7 @@ r.lang=x;r.dir=x==="ar"?"rtl":"ltr";document.title=t.titre;
 ["titre","maj","periode","gps","lq","approx"].forEach(k=>$(k).textContent=t[k]);
 if(Date.now()>Date.parse("2027-01-03T09:00:00+01:00"))$("periode").textContent=t.perime;
 $("date").textContent=x==="zgh"?new Date().toLocaleDateString("fr-FR"):new Date().toLocaleDateString(x==="ar"?"ar-MA":"fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-const v=$("q").value;$("q").replaceChildren(new Option(t.choisir,""),...t.q.map((n,i)=>new Option(n,i)));$("q").value=v;
+const v=$("q").value;$("q").replaceChildren(new Option(t.choisir,""),...t.q.map((n,i)=>new Option(n,i)).sort((a,b)=>a.text.localeCompare(b.text,L==="ar"?"ar":"fr")));$("q").value=v;
 const nums=[["150","150"],["190","190"],["0537686464","05 37 68 64 64"],["0608111211","06 08 11 12 11"]];
 $("urg").innerHTML=t.urg.map((n,i)=>`${n} : <a href="tel:${nums[i][0]}"><bdi>${nums[i][1]}</bdi></a>`).join("<br>");
 $("msg").textContent=gps?t.ok:"";
