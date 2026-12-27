@@ -149,7 +149,8 @@ const Lf=window.L;
 if(!map){map=Lf.map("gmap");Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);couche=Lf.layerGroup().addTo(map)}
 couche.clearLayers();
 const m=l.map(d=>{const nom=t.ph+" "+(L==="ar"?d[1]:d[0]);
-return Lf.marker(d[4],{title:nom,icon:Lf.divIcon({className:"rep",iconSize:[36,36],iconAnchor:[18,18],html:`<img src="icon-192.png" alt=""><span>${L==="ar"?d[1]:d[0]}</span>`})}).bindPopup(`<strong>${nom}</strong><br><a href="tel:${d[3].replaceAll("-","")}">📞 ${d[3]}</a>`).addTo(couche)});
+const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Pharmacie "+d[0]+" Agadir")}&query_place_id=${PID.get(d[0])}`;
+return Lf.marker(d[4],{title:nom,icon:Lf.divIcon({className:"rep",iconSize:[36,36],iconAnchor:[18,18],html:`<img src="icon-192.png" alt=""><span>${L==="ar"?d[1]:d[0]}</span>`})}).bindPopup(`<strong>${nom}</strong><br><a href="tel:${d[3].replaceAll("-","")}">📞 ${d[3]}</a>`).on("click",()=>window.open(url,"_blank","noopener")).addTo(couche)});
 if(gps)Lf.circleMarker(gps,{radius:8,color:"#fff",fillColor:"#2563eb",fillOpacity:1}).addTo(couche);
 l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=L==="ar"?d[1]:d[0];b.onclick=()=>{map.setView(d[4],16);m[i].openPopup();$("gmap").scrollIntoView({behavior:"smooth",block:"center"})};n.append(b)});
 const moi=gps||pos[$("q").value];
