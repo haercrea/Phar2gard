@@ -70,13 +70,12 @@ li{box-shadow:0 14px 34px rgba(6,95,70,.16)}
 li h2{font-size:clamp(1.45rem,6.5vw,2rem);padding:.9rem .8rem}
 li p{font-size:.95rem;text-align:center}
 li a{font-size:.95rem;font-weight:600}
-/* Carte hors ligne */
-#zone{overflow:auto;height:22rem;direction:ltr;border-radius:1rem;border:1px solid var(--edge);box-shadow:var(--shadow);margin-top:.5rem}
-#plan{position:relative;width:1308px}
-#plan img{display:block;width:100%}
-#plan button{position:absolute;transform:translate(-50%,-50%);width:2rem;height:2rem;padding:0;border-radius:50%;border:2px solid #fff;background:#047857;color:#fff;font:800 .85rem/1 system-ui;box-shadow:0 2px 6px #0006}
-#plan .moi{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;background:#2563eb;border:3px solid #fff}
-.osm{font-size:.75rem;text-align:end}
+/* Google Maps intégré */
+#nums{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.75rem}
+#nums button{width:2.4rem;height:2.4rem;padding:0;border-radius:50%;border:2px solid var(--green);background:var(--glass);color:var(--name);font-weight:800}
+#nums button[aria-pressed="true"]{background:var(--green);color:var(--on)}
+#info{text-align:center;margin:.5rem 0}
+#gmap{width:100%;height:20rem;border:0;border-radius:1rem;box-shadow:var(--shadow)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -95,9 +94,9 @@ li a{font-size:.95rem;font-weight:600}
 <label for="q" id="lq"></label>
 <select id="q"></select>
 <p id="approx"></p>
-<div id="zone"><div id="plan"><img src="carte.png" alt="Carte d’Agadir"></div></div>
+<div id="nums"></div>
 <p id="info" role="status"></p>
-<p class="osm">© les contributeurs d’OpenStreetMap</p>
+<iframe id="gmap" title="Google Maps" loading="lazy"></iframe>
 <ul id="liste" aria-live="polite"></ul>
 <p id="urg"></p>
 </main>
@@ -134,15 +133,12 @@ $("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":
 carte(l);
 }
 function carte(l){
-const plan=$("plan"),t=T[L];plan.querySelectorAll("button,.moi").forEach(e=>e.remove());$("info").textContent="";
-const place=(e,c)=>{const x=(838+4855*(c[1]+9.57)-607)/654*100,y=(1208+5620*(30.40-c[0])-966)/450*100;e.style.left=x+"%";e.style.top=y+"%";if(x>=0&&x<=100&&y>=0&&y<=100)plan.append(e);return[x,y]};
-l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=i+1;const nom=t.ph+" "+(L==="ar"?d[1]:d[0]);b.setAttribute("aria-label",nom);
-b.onclick=()=>{$("info").innerHTML=`<strong>${i+1}. ${nom}</strong><br><a href="tel:${d[3].replaceAll("-","")}">📞 <bdi>${d[3]}</bdi></a>`};place(b,d[4])});
-const moi=gps||pos[$("q").value];
-if(gps){const m=document.createElement("span");m.className="moi";place(m,gps)}
-const c=moi||[30.41,-9.565];
-$("zone").scrollLeft=(838+4855*(c[1]+9.57)-607)*2-$("zone").clientWidth/2;
-$("zone").scrollTop=(1208+5620*(30.40-c[0])-966)*2-$("zone").clientHeight/2;
+const n=$("nums"),t=T[L];n.innerHTML="";
+const voir=i=>{const d=l[i],c=d[4];[...n.children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+$("info").innerHTML=`<strong>${i+1}. ${t.ph} ${L==="ar"?d[1]:d[0]}</strong>`;
+const u=`https://maps.google.com/maps?q=${c[0]},${c[1]}&z=16&hl=${L==="ar"?"ar":"fr"}&output=embed`;if($("gmap").getAttribute("src")!==u)$("gmap").src=u};
+l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=i+1;b.setAttribute("aria-label",t.ph+" "+d[0]);b.onclick=()=>voir(i);n.append(b)});
+if(l.length)voir(0);
 }
 function langue(x){
 L=x;const t=T[x],r=document.documentElement;
