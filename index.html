@@ -89,6 +89,60 @@ li>a{flex:1 1 9rem;display:flex;align-items:center;justify-content:center;font-s
 li>a.iti{background:#047857;border-color:#047857;color:#fff}
 li>a.iti::before{content:"➤";-webkit-mask:none;mask:none;background:none;width:auto;height:auto}
 #gmap .moi{border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,.35);box-sizing:border-box}
+/* Verre liquide */
+:root:root:root{color-scheme:dark;--bg:#56666a;--card:#56666a;--ink:#fff;--mute:#e1e8e9;--line:#ffffff55;--green:#6ee7b7;--on:#04291a;--warn:#4a3b08;--name:#fff;--edge:rgba(255,255,255,.3);--glass:transparent;--head:linear-gradient(170deg,rgba(255,255,255,.2),rgba(255,255,255,.03));
+--verre:linear-gradient(170deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 40%,rgba(255,255,255,.06) 70%,rgba(255,255,255,.2));
+--relief:inset 1.5px 1.5px 1px rgba(255,255,255,.55),inset -1.5px -1.5px 1px rgba(255,255,255,.7),inset 0 -12px 24px rgba(255,255,255,.12),inset 6px 6px 14px rgba(0,0,0,.08),7px 10px 18px rgba(0,0,0,.28)}
+body{background:var(--bg);color:var(--ink)}
+body::before{background:linear-gradient(160deg,#627377,#56666a 50%,#4b5a5e)}
+li,.tabs,select,#urg,.note,#gps,li a,li h2,.logo+h1~#date{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+li,.tabs,select,#urg,.note,li h2,li>a{background:var(--verre);border:1px solid rgba(255,255,255,.12);box-shadow:var(--relief)}
+li{border-radius:2rem}
+li h2{border-radius:1.4rem}
+.note{border-inline-start:4px solid #fbbf24}
+select{color:#fff;border-radius:2rem}
+select option{background:#4b5a5e;color:#fff}
+#gps,li a[href^="tel:"],li>a.iti,.tabs button[aria-pressed="true"],.tabs button[aria-selected="true"]{box-shadow:var(--relief)}
+li>a.iti{background:linear-gradient(170deg,rgba(110,231,183,.55),rgba(5,150,105,.55))}
+li a,#urg a{color:#fff}
+li a[href^="tel:"]{color:var(--on)}
+#gmap{border:1px solid rgba(255,255,255,.2);box-shadow:7px 10px 18px rgba(0,0,0,.28)}
+.leaflet-popup-content a{color:#00754a}
+/* Fond clair, verre très transparent */
+:root:root:root{color-scheme:light;--bg:#cfdde1;--card:#eef4f5;--ink:#10262b;--mute:#2f484e;--name:#0b3b30;--green:#6ee7b7;--on:#04291a;--warn:#fff1c2;
+--verre:linear-gradient(170deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 40%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.28));
+--relief:inset 1.5px 1.5px 1px #fff,inset -1.5px -1.5px 1px #fff,inset 0 -12px 24px rgba(255,255,255,.25),6px 10px 20px rgba(30,60,70,.18)}
+body::before{background:radial-gradient(circle at 10% 15%,#a7f3d0,transparent 32%),radial-gradient(circle at 95% 38%,#a5d8ff,transparent 32%),radial-gradient(circle at 15% 65%,#c4e8f0,transparent 30%),radial-gradient(circle at 90% 90%,#a7f3d0,transparent 35%),#d5e2e5}
+li,.tabs,select,#urg,.note,li h2,li>a{-webkit-backdrop-filter:blur(7px) saturate(160%);backdrop-filter:blur(7px) saturate(160%)}
+select,li a,#urg a{color:var(--name)}
+select option{background:#fff;color:#10262b}
+li a[href^="tel:"]{color:var(--on)}
+li>a.iti{color:var(--on)}
+/* Finitions du verre */
+li a[href^="tel:"],#gps{background:linear-gradient(180deg,#6ee7b7,#34d399);border:1px solid #fff;font-size:1rem}
+li>a.iti{background:linear-gradient(180deg,#0f8a63,#065f46);color:#fff;border:1px solid #fff}
+li>a:not(.iti){background:rgba(255,255,255,.45);border:1px solid #fff}
+li h2{letter-spacing:-.02em}
+li:has(p strong):first-child{border:2.5px solid #059669}
+li,#gmap{animation:entree .45s ease both}
+li a:active,#gps:active,.tabs button:active{transform:scale(.97)}
+@keyframes entree{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){li,#gmap{animation:none}}
+/* Mise en page compacte */
+.logo{width:6.5rem;height:6.5rem;padding:.55rem;border:4px solid rgba(255,255,255,.75)}
+h1{font-size:1.3rem;margin:.6rem 0 0}
+#date,#maj{margin:.15rem 0;font-size:.85rem}
+.note{font-size:.8rem;line-height:1.5;padding:.6rem .8rem}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:1100;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body::before{background:radial-gradient(circle at 0 8%,#b7f0d8,transparent 40%),radial-gradient(circle at 100% 45%,#c3e3fb,transparent 40%),radial-gradient(circle at 0 90%,#c9f2e2,transparent 40%),linear-gradient(180deg,#eef6f5,#dcebea)}
+#gmap{height:21rem;border:3px solid #fff}
+#gps::before{content:"📍 "}
+.badge{font-weight:800;color:#047857!important}.badge.fini{color:#b91c1c!important}
+li>a.wa{flex:1 1 100%;background:#25d366;color:#04291a;border:1px solid #fff}
+li>a.wa::before{content:"💬";-webkit-mask:none;mask:none;background:none;width:auto;height:auto}
+#urg{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;line-height:1.3;font-size:.85rem;text-align:center}
+#urg br{display:none}
+#urg a{display:block;margin-top:.2rem;margin-bottom:.4rem;padding:.7rem .3rem;border-radius:2rem;background:#b91c1c;color:#fff!important;font-weight:800;font-size:1rem;text-decoration:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -141,12 +195,18 @@ zgh:{titre:"ⵜⵉⵃⵓⵏⴰ ⵏ ⵉⵙⴰⴼⴰⵔⵏ ⵏ ⵜⵏⵓⴱⵜ ⴳ
 T.zgh.q=T.fr.q;
 [["Talborjt","تالبرجت",30.42308,-9.59378],["Charaf","حي الشرف",30.43184,-9.59100],["Founty","فونتي",30.39607,-9.59239],["Cité Al Massira","حي المسيرة",30.41010,-9.56665],["Al Qods","حي القدس",30.41662,-9.55553],["Cité Tilila","تيليلا",30.39608,-9.51451],["Cité Adrar","حي أدرار",30.39119,-9.50339],["Anza","أنزا",30.45431,-9.65362],["Bouargane","بوركان",30.42457,-9.56387],["Amsernat","أمسرنات",30.41519,-9.57500],["Cité Iligh","حي إليغ",30.44061,-9.58821],["Al Wifaq","حي الوفاق",30.39320,-9.56370],["Al Farah","حي الفرح",30.39810,-9.56250],["Haut Founty","فونتي العليا",30.39944,-9.57817],["Tassila","تاسيلا",30.38956,-9.52563],["Battoir","الباطوار",30.41228,-9.58543],["Islane","إسلان",30.43626,-9.56418]].forEach(([f,a,la,lo])=>{T.fr.q.push(f);T.ar.q.push(a);pos.push([la,lo])});
 let L="fr",gps=null,prec=0,veille=null;
+const lien=(n,c)=>PID.get(n)?encodeURIComponent("Pharmacie "+n+" Agadir"):c[0]+"%2C"+c[1];
+const fiche=(n,c)=>`https://www.google.com/maps/search/?api=1&query=${lien(n,c)}`+(PID.get(n)?`&query_place_id=${PID.get(n)}`:"");
+const trajet=(n,c)=>`https://www.google.com/maps/dir/?api=1&destination=${lien(n,c)}`+(PID.get(n)?`&destination_place_id=${PID.get(n)}`:"");
+const partage=(n,a,tel,c)=>"https://wa.me/?text="+encodeURIComponent(`Pharmacie de garde : ${n}\n${a}\nTél. ${tel}\n${fiche(n,c)}`);
+const badge=(n,ar)=>{const d=data.find(d=>d[0]===n),f=new Date(d[6]),ok=Date.now()<f,z=x=>String(x).padStart(2,"0"),j=`${z(f.getUTCDate())}/${z(f.getUTCMonth()+1)}`,hh=`${z(f.getUTCHours())}h${z(f.getUTCMinutes())}`;
+return`<p class="badge${ok?"":" fini"}">${L==="ar"?(ok?`في الحراسة إلى ${j} - ${hh}`:"انتهت الحراسة"):(ok?`● De garde jusqu’au ${j} à ${hh}`:"Garde terminée")}</p>`};
 const km=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos(a[0]*Math.PI/180))*111.2;
 function afficher(){
 const t=T[L],choix=$("q").value,moi=gps||pos[choix];
-const actifs=data.filter((d,i)=>i<8||Date.now()<Date.parse("2027-01-02T09:00:00+00:00"));
+const valides=data.filter(d=>Date.now()<Date.parse(d[6])),actifs=valides.length?valides:data;
 const l=!moi?actifs:[...actifs].sort((x,y)=>km(moi,x[4])-km(moi,y[4]));
-$("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":t.proche+" : "}<bdi>${km(moi,c).toFixed(1)} km</bdi></strong></p>`:""}<h2>${t.ph} ${L==="ar"?ar:n}</h2><p>${L==="ar"?aa:`<bdi>${a}</bdi>`}</p><p><a href="tel:${tel.replaceAll("-","")}">${t.app} <bdi>${tel}</bdi></a></p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Pharmacie "+n+" Agadir")}&query_place_id=${PID.get(n)}">${t.carte}</a><a class="iti" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Pharmacie "+n+" Agadir")}&destination_place_id=${PID.get(n)}">${L==="ar"?"الاتجاهات":"Itinéraire"}</a></li>`).join("");
+$("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":t.proche+" : "}<bdi>${km(moi,c).toFixed(1)} km</bdi></strong></p>`:""}<h2>${t.ph} ${L==="ar"?ar:n}</h2>${badge(n,ar)}<p>${L==="ar"?aa:`<bdi>${a}</bdi>`}</p><p><a href="tel:${tel.replaceAll("-","")}">${t.app} <bdi>${tel}</bdi></a></p><a target="_blank" rel="noopener" href="${fiche(n,c)}">${t.carte}</a><a class="iti" target="_blank" rel="noopener" href="${trajet(n,c)}">${L==="ar"?"الاتجاهات":"Itinéraire"}</a><a class="wa" target="_blank" rel="noopener" href="${partage(n,a,tel,c)}">${L==="ar"?"مشاركة عبر واتساب":"Partager sur WhatsApp"}</a></li>`).join("");
 carte(l);
 }
 let map,couche;
@@ -157,7 +217,7 @@ const Lf=window.L;
 if(!map){map=Lf.map("gmap");map.on("zoomend",()=>$("gmap").classList.toggle("loin",map.getZoom()<14));Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);couche=Lf.layerGroup().addTo(map)}
 couche.clearLayers();
 const m=l.map(d=>{const nom=t.ph+" "+(L==="ar"?d[1]:d[0]);
-const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Pharmacie "+d[0]+" Agadir")}&query_place_id=${PID.get(d[0])}`;
+const url=fiche(d[0],d[4]);
 return Lf.marker(d[4],{title:nom,icon:Lf.divIcon({className:"rep",iconSize:[36,36],iconAnchor:[18,18],html:`<img src="icon-192.png" alt=""><span><i>${L==="ar"?d[1]:d[0]}</i>${gps||pos[$("q").value]?`<b> <bdi>${km(gps||pos[$("q").value],d[4]).toFixed(1)} km</bdi></b>`:""}</span>`})}).bindPopup(`<strong>${nom}</strong><br><a href="tel:${d[3].replaceAll("-","")}">📞 ${d[3]}</a>`).on("click",()=>window.open(url,"_blank","noopener")).addTo(couche)});
 if(gps){Lf.circle(gps,{radius:prec,color:"#2563eb",weight:1,fillOpacity:.12,interactive:false}).addTo(couche);
 Lf.marker(gps,{zIndexOffset:1000,icon:Lf.divIcon({className:"moi",iconSize:[22,22]})}).bindTooltip(L==="ar"?"أنت هنا":"Vous êtes ici",{permanent:true,direction:"top"}).addTo(couche)}
@@ -177,7 +237,7 @@ if(Date.now()>Date.parse("2027-01-03T09:00:00+01:00"))$("periode").textContent=t
 $("date").textContent=x==="zgh"?new Date().toLocaleDateString("fr-FR"):new Date().toLocaleDateString(x==="ar"?"ar-MA":"fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 const v=$("q").value;$("q").replaceChildren(new Option(t.choisir,""),...t.q.map((n,i)=>new Option(n,i)).sort((a,b)=>a.text.localeCompare(b.text,L==="ar"?"ar":"fr")));$("q").value=v;
 const nums=[["150","150"],["190","190"],["0537686464","05 37 68 64 64"],["0608111211","06 08 11 12 11"]];
-$("urg").innerHTML=t.urg.map((n,i)=>`${n} : <a href="tel:${nums[i][0]}"><bdi>${nums[i][1]}</bdi></a>`).join("<br>");
+$("urg").innerHTML=t.urg.map((n,i)=>`<div>${n}<a href="tel:${nums[i][0]}">📞 <bdi>${nums[i][1]}</bdi></a></div>`).join("");
 $("msg").textContent=gps?t.ok:"";
 document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===x));
 afficher();
@@ -196,7 +256,26 @@ gps=[p.coords.latitude,p.coords.longitude];$("q").value="";$("msg").textContent=
 ()=>{if(best===Infinity){stop();echec()}},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
 const id=veille;setTimeout(()=>{if(veille===id){stop();if(best===Infinity)echec()}},25000);
 };
+// idées : liens, partage, badge, Google Sheets
+data.forEach((d,i)=>d[6]=i<8?"2027-01-03T09:00:00+00:00":"2027-01-02T09:00:00+00:00");
+// Collez ici le lien CSV publié de votre Google Sheets
+const SHEET="";
+function lire(csv){
+const L_=[];let r=[],v="",q=false;
+for(let i=0;i<csv.length;i++){const x=csv[i];
+if(q){if(x==='"'){if(csv[i+1]==='"'){v+='"';i++}else q=false}else v+=x}
+else if(x==='"')q=true;else if(x===","){r.push(v);v=""}else if(x==="\n"){r.push(v);L_.push(r);r=[];v=""}else if(x!=="\r")v+=x}
+r.push(v);L_.push(r);
+return L_.slice(1).map(r=>{const[n,ar,a,aa,tel,la,lo,fin]=r.map(s=>(s||"").replace(/[<>"`]/g,"").trim());
+const m=(fin||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2})[:h](\d\d)/),z=x=>x.padStart(2,"0");
+const f=m?`${m[3]}-${z(m[2])}-${z(m[1])}T${z(m[4])}:${m[5]}:00+00:00`:(fin||"").replace(" ","T")+":00+00:00";
+return[n,ar||n,a,tel,[parseFloat((la||"").replace(",",".")),parseFloat((lo||"").replace(",","."))],aa||a,f]})
+.filter(d=>d[0]&&d[3]&&isFinite(d[4][0])&&isFinite(d[4][1])&&isFinite(Date.parse(d[6])))}
+function appliquer(csv){const l=lire(csv);if(!l.length)return;data.splice(0,data.length,...l);
+for(const k in T)T[k].periode="";langue(L)}
 langue("fr");
+if(SHEET){try{const s=localStorage.getItem("liste");if(s)appliquer(s)}catch{}
+fetch(SHEET,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(s=>{appliquer(s);try{localStorage.setItem("liste",s)}catch{}}).catch(()=>{})}
 // position affichée dès l’ouverture si elle est déjà autorisée
 navigator.permissions?.query({name:"geolocation"}).then(r=>{if(r.state==="granted")$("gps").click()});
 </script>
