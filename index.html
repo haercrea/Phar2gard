@@ -71,15 +71,22 @@ li h2{font-size:clamp(1.45rem,6.5vw,2rem);padding:.9rem .8rem}
 li p{font-size:.95rem;text-align:center}
 li a{font-size:.95rem;font-weight:600}
 /* Google Maps intégré */
+#info{display:flex;align-items:center;justify-content:center;gap:.6rem}
+#info img{width:2.8rem;height:2.8rem;border-radius:50%;background:#fff;border:2px solid #fff;flex:none}
 #nums{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.75rem}
 #nums button{padding:.45rem .85rem;border-radius:3rem;border:2px solid var(--green);background:var(--glass);color:var(--name);font-weight:800}
 #nums button[aria-pressed="true"]{background:var(--green);color:var(--on)}
 #info{text-align:center;margin:.6rem 0 0;padding:.7rem;background:var(--green);color:var(--on);font-size:1.15rem;border-radius:1rem 1rem 0 0}
 #gmap{display:block;width:100%;height:20rem;border:0;border-radius:0 0 1rem 1rem;box-shadow:var(--shadow)}
+#gmap{height:24rem;border-radius:1rem;margin-top:.75rem;isolation:isolate;direction:ltr}
+.rep img{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #047857;box-sizing:border-box;box-shadow:0 2px 6px #0006}
+.rep span{position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#047857;color:#fff;font:700 11px/1.5 sans-serif;padding:0 6px;border-radius:8px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0b7a46">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
 <main>
@@ -96,7 +103,7 @@ li a{font-size:.95rem;font-weight:600}
 <p id="approx"></p>
 <div id="nums"></div>
 <p id="info" role="status"></p>
-<iframe id="gmap" title="Google Maps" loading="lazy"></iframe>
+<div id="gmap"></div>
 <ul id="liste" aria-live="polite"></ul>
 <p id="urg"></p>
 </main>
@@ -134,13 +141,18 @@ const l=!moi?actifs:[...actifs].sort((x,y)=>km(moi,x[4])-km(moi,y[4]));
 $("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":t.proche+" : "}<bdi>${km(moi,c).toFixed(1)} km</bdi></strong></p>`:""}<h2>${t.ph} ${L==="ar"?ar:n}</h2><p>${L==="ar"?aa:`<bdi>${a}</bdi>`}</p><p><a href="tel:${tel.replaceAll("-","")}">${t.app} <bdi>${tel}</bdi></a></p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Pharmacie "+n+" Agadir")}&query_place_id=${PID.get(n)}">${t.carte}</a></li>`).join("");
 carte(l);
 }
+let map,couche;
 function carte(l){
-const n=$("nums"),t=T[L];n.innerHTML="";
-const voir=i=>{const d=l[i],c=d[4];[...n.children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
-$("info").innerHTML=`<strong>📍 ${t.ph} ${L==="ar"?d[1]:d[0]}</strong>`;
-const u=`https://maps.google.com/maps?q=${c[0]},${c[1]}&z=16&hl=${L==="ar"?"ar":"fr"}&output=embed`;if($("gmap").getAttribute("src")!==u)$("gmap").src=u};
-l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=L==="ar"?d[1]:d[0];b.onclick=()=>voir(i);n.append(b)});
-if(l.length)voir(0);
+const n=$("nums"),t=T[L];n.innerHTML="";$("info").hidden=true;
+if(!window.L){$("gmap").textContent="Carte indisponible sans Internet.";return}
+const Lf=window.L;
+if(!map){map=Lf.map("gmap");Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);couche=Lf.layerGroup().addTo(map)}
+couche.clearLayers();
+const m=l.map(d=>{const nom=t.ph+" "+(L==="ar"?d[1]:d[0]);
+return Lf.marker(d[4],{title:nom,icon:Lf.divIcon({className:"rep",iconSize:[36,36],iconAnchor:[18,18],html:`<img src="icon-192.png" alt=""><span>${L==="ar"?d[1]:d[0]}</span>`})}).bindPopup(`<strong>${nom}</strong><br><a href="tel:${d[3].replaceAll("-","")}">📞 ${d[3]}</a>`).addTo(couche)});
+if(gps)Lf.circleMarker(gps,{radius:8,color:"#fff",fillColor:"#2563eb",fillOpacity:1}).addTo(couche);
+l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=L==="ar"?d[1]:d[0];b.onclick=()=>{map.setView(d[4],16);m[i].openPopup();$("gmap").scrollIntoView({behavior:"smooth",block:"center"})};n.append(b)});
+if(l.length)map.fitBounds(l.map(d=>d[4]),{padding:[30,30]});
 }
 function langue(x){
 L=x;const t=T[x],r=document.documentElement;
