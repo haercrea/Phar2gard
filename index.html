@@ -81,6 +81,12 @@ li a{font-size:.95rem;font-weight:600}
 #gmap{height:24rem;border-radius:1rem;margin-top:.75rem;isolation:isolate;direction:ltr}
 .rep img{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #047857;box-sizing:border-box;box-shadow:0 2px 6px #0006}
 .rep span{position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#047857;color:#fff;font:700 11px/1.5 sans-serif;padding:0 6px;border-radius:8px}
+#info[hidden]{display:none}
+.loin .rep span{display:none}
+#nums,#approx{display:none}
+li>a{flex:1 1 9rem;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+li>a.iti{background:#047857;border-color:#047857;color:#fff}
+li>a.iti::before{content:"➤";-webkit-mask:none;mask:none;background:none;width:auto;height:auto}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -132,13 +138,13 @@ ar:{titre:"صيدليات الحراسة بأكادير",maj:"يتم تحديث 
 zgh:{titre:"ⵜⵉⵃⵓⵏⴰ ⵏ ⵉⵙⴰⴼⴰⵔⵏ ⵏ ⵜⵏⵓⴱⵜ ⴳ ⴰⴳⴰⴷⵉⵔ",maj:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⵔ ⵜⵜⴱⴷⴰⵍ ⴽⵔⴰⵢⴳⴰⵜ ⴰⵙⵉⴹⵢⴰⵙ ⵚⵚⴱⴰⵃ.",periode:"ⵜⴰⵏⵓⴱⵜ: ⵣⴳ 26/12/2026 (13:00) ⴰⵔ 03/01/2027 (09:00). (Zone A). Salam, El Houda, Tikiouine: ⴰⵔ 02/01/2027 (09:00).",perime:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⴷ ⵜⵣⵔⵉ.",gps:"ⴰⴼ ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",lq:"ⵏⵖⴷ ⵙⵜⵉ ⵍⵃⵓⵎⵜ ⵏⵏⴽ",choisir:"ⵙⵜⵉ…",approx:"ⵜⵉⵎⵣⵣⵓⵖⵉⵏ ⵙ ⵓⵇⵔⵔⴱ.",cherche:"ⴰⵔ ⵏⵙⵉⴳⴳⵉⵍ…",ok:"ⵜⵉⵃⵓⵏⴰ ⵜⵜⵓⵙⵎⴰⵍⴰⵏⵜ ⵙ ⵓⵇⵔⵔⴱ.",echec:"ⵓⵔ ⵏⵓⴼⵉ ⴰⴷⵖⴰⵔ ⵏⵏⴽ. ⵙⵜⵉ ⵍⵃⵓⵎⵜ.",ph:"ⵜⴰⵃⴰⵏⵓⵜ ⵏ ⵉⵙⴰⴼⴰⵔⵏ",app:"ⵖⵔ",carte:"ⵥⵔ ⴳ Maps",proche:"ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",urg:["Protection civile","Police","Centre antipoison","ⴰⴹⴱⵉⴱ ⵏ ⵜⵓⵖⵎⴰⵙ (10–17)"]}};
 T.zgh.q=T.fr.q;
 [["Talborjt","تالبرجت",30.42308,-9.59378],["Charaf","حي الشرف",30.43184,-9.59100],["Founty","فونتي",30.39607,-9.59239],["Cité Al Massira","حي المسيرة",30.41010,-9.56665],["Al Qods","حي القدس",30.41662,-9.55553],["Cité Tilila","تيليلا",30.39608,-9.51451],["Cité Adrar","حي أدرار",30.39119,-9.50339],["Anza","أنزا",30.45431,-9.65362],["Bouargane","بوركان",30.42457,-9.56387],["Amsernat","أمسرنات",30.41519,-9.57500],["Cité Iligh","حي إليغ",30.44061,-9.58821],["Al Wifaq","حي الوفاق",30.39320,-9.56370],["Al Farah","حي الفرح",30.39810,-9.56250],["Haut Founty","فونتي العليا",30.39944,-9.57817],["Tassila","تاسيلا",30.38956,-9.52563],["Battoir","الباطوار",30.41228,-9.58543],["Islane","إسلان",30.43626,-9.56418]].forEach(([f,a,la,lo])=>{T.fr.q.push(f);T.ar.q.push(a);pos.push([la,lo])});
-let L="fr",gps=null;
+let L="fr",gps=null,prec=0,veille=null;
 const km=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos(a[0]*Math.PI/180))*111.2;
 function afficher(){
 const t=T[L],choix=$("q").value,moi=gps||pos[choix];
 const actifs=data.filter((d,i)=>i<8||Date.now()<Date.parse("2027-01-02T09:00:00+00:00"));
 const l=!moi?actifs:[...actifs].sort((x,y)=>km(moi,x[4])-km(moi,y[4]));
-$("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":t.proche+" : "}<bdi>${km(moi,c).toFixed(1)} km</bdi></strong></p>`:""}<h2>${t.ph} ${L==="ar"?ar:n}</h2><p>${L==="ar"?aa:`<bdi>${a}</bdi>`}</p><p><a href="tel:${tel.replaceAll("-","")}">${t.app} <bdi>${tel}</bdi></a></p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Pharmacie "+n+" Agadir")}&query_place_id=${PID.get(n)}">${t.carte}</a></li>`).join("");
+$("liste").innerHTML=l.map(([n,ar,a,tel,c,aa],i)=>`<li>${moi?`<p><strong>${i?"":t.proche+" : "}<bdi>${km(moi,c).toFixed(1)} km</bdi></strong></p>`:""}<h2>${t.ph} ${L==="ar"?ar:n}</h2><p>${L==="ar"?aa:`<bdi>${a}</bdi>`}</p><p><a href="tel:${tel.replaceAll("-","")}">${t.app} <bdi>${tel}</bdi></a></p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Pharmacie "+n+" Agadir")}&query_place_id=${PID.get(n)}">${t.carte}</a><a class="iti" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Pharmacie "+n+" Agadir")}&destination_place_id=${PID.get(n)}">${L==="ar"?"الاتجاهات":"Itinéraire"}</a></li>`).join("");
 carte(l);
 }
 let map,couche;
@@ -146,12 +152,13 @@ function carte(l){
 const n=$("nums"),t=T[L];n.innerHTML="";$("info").hidden=true;
 if(!window.L){$("gmap").textContent="Carte indisponible sans Internet.";return}
 const Lf=window.L;
-if(!map){map=Lf.map("gmap");Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);couche=Lf.layerGroup().addTo(map)}
+if(!map){map=Lf.map("gmap");map.on("zoomend",()=>$("gmap").classList.toggle("loin",map.getZoom()<14));Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);couche=Lf.layerGroup().addTo(map)}
 couche.clearLayers();
 const m=l.map(d=>{const nom=t.ph+" "+(L==="ar"?d[1]:d[0]);
 const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Pharmacie "+d[0]+" Agadir")}&query_place_id=${PID.get(d[0])}`;
 return Lf.marker(d[4],{title:nom,icon:Lf.divIcon({className:"rep",iconSize:[36,36],iconAnchor:[18,18],html:`<img src="icon-192.png" alt=""><span>${L==="ar"?d[1]:d[0]}</span>`})}).bindPopup(`<strong>${nom}</strong><br><a href="tel:${d[3].replaceAll("-","")}">📞 ${d[3]}</a>`).on("click",()=>window.open(url,"_blank","noopener")).addTo(couche)});
-if(gps)Lf.circleMarker(gps,{radius:8,color:"#fff",fillColor:"#2563eb",fillOpacity:1}).addTo(couche);
+if(gps){Lf.circle(gps,{radius:prec,color:"#2563eb",weight:1,fillOpacity:.12,interactive:false}).addTo(couche);
+Lf.circleMarker(gps,{radius:9,color:"#fff",weight:3,fillColor:"#2563eb",fillOpacity:1}).bindTooltip(L==="ar"?"أنت هنا":"Vous êtes ici",{permanent:true,direction:"top"}).addTo(couche)}
 l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=L==="ar"?d[1]:d[0];b.onclick=()=>{map.setView(d[4],16);m[i].openPopup();$("gmap").scrollIntoView({behavior:"smooth",block:"center"})};n.append(b)});
 const moi=gps||pos[$("q").value];
 if(!l.length)return;
@@ -180,7 +187,13 @@ $("gps").onclick=()=>{
 const echec=()=>$("msg").textContent=T[L].echec;
 if(!navigator.geolocation)return echec();
 $("msg").textContent=T[L].cherche;
-navigator.geolocation.getCurrentPosition(p=>{gps=[p.coords.latitude,p.coords.longitude];$("q").value="";$("msg").textContent=T[L].ok;afficher()},echec,{timeout:10000});
+if(veille!==null)navigator.geolocation.clearWatch(veille);
+let best=Infinity;
+const stop=()=>{navigator.geolocation.clearWatch(veille);veille=null};
+veille=navigator.geolocation.watchPosition(p=>{const a=p.coords.accuracy;if(a>=best)return;best=a;prec=a;
+gps=[p.coords.latitude,p.coords.longitude];$("q").value="";$("msg").textContent=T[L].ok+" (± "+Math.round(a)+" m)";afficher();if(a<=20)stop()},
+()=>{if(best===Infinity){stop();echec()}},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+const id=veille;setTimeout(()=>{if(veille===id){stop();if(best===Infinity)echec()}},25000);
 };
 langue("fr");
 </script>
