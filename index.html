@@ -152,7 +152,13 @@ const m=l.map(d=>{const nom=t.ph+" "+(L==="ar"?d[1]:d[0]);
 return Lf.marker(d[4],{title:nom,icon:Lf.divIcon({className:"rep",iconSize:[36,36],iconAnchor:[18,18],html:`<img src="icon-192.png" alt=""><span>${L==="ar"?d[1]:d[0]}</span>`})}).bindPopup(`<strong>${nom}</strong><br><a href="tel:${d[3].replaceAll("-","")}">📞 ${d[3]}</a>`).addTo(couche)});
 if(gps)Lf.circleMarker(gps,{radius:8,color:"#fff",fillColor:"#2563eb",fillOpacity:1}).addTo(couche);
 l.forEach((d,i)=>{const b=document.createElement("button");b.textContent=L==="ar"?d[1]:d[0];b.onclick=()=>{map.setView(d[4],16);m[i].openPopup();$("gmap").scrollIntoView({behavior:"smooth",block:"center"})};n.append(b)});
-if(l.length)map.fitBounds(l.map(d=>d[4]),{padding:[30,30]});
+const moi=gps||pos[$("q").value];
+if(!l.length)return;
+if(!moi){map.fitBounds(l.map(d=>d[4]),{padding:[30,30]});return}
+Lf.polyline([moi,l[0][4]],{color:"#2563eb",weight:4,dashArray:"6 8"}).addTo(couche);
+map.fitBounds([moi,l[0][4]],{padding:[60,60],maxZoom:16,animate:false});
+m[0].openPopup();
+$("gmap").scrollIntoView({behavior:"smooth",block:"center"});
 }
 function langue(x){
 L=x;const t=T[x],r=document.documentElement;
