@@ -173,27 +173,28 @@ li>a.wa::before{content:"💬";-webkit-mask:none;mask:none;background:none;width
 </main>
 <script>
 const data=[
-["Palace","بالاس","Mag 07, résidence Petit Palace, secteur résidentiel, cité Suisse","0525-43-24-92"],
-["Al Hana","الهنا","Bd Haj Lahbib, en face du complexe Kheir-Eddine, près d’Itissalat Al Maghrib (Ihchech), Les Amicales","0528-22-88-94"],
-["Mekka","مكة","Imm. Ibn Zohr n° 21, quartier Sidi Youssef, en face du lycée technique Al Idrissi","0528-23-67-32"],
-["Aboussaid","أبو سعيد","Bd Abderrahim Bouabid (ex Al Hamra), imm. Zerktouni 22, à côté de Cristal Strass","0528-22-24-92"],
-["Al Fath","الفتح","En face de la Grande Mosquée, cité Dakhla","0528-23-95-95"],
-["Adoha","الضحى","Derrière Club Moving et la station Total, Hay Mohammadi","0528-23-85-95"],
-["Carrefour Sela","كارفور","Centre commercial Sela Park (Carrefour Adrar)","0528-28-85-87"],
-["Le Complexe","المركب","Hay Al Wifaq n° A/478, près du hammam Al Wifaq, Bensergao","0528-28-23-07"],
-["Leghzaoui","الغزاوي","Mag 62, imm. 47 Attadamoune 2, cité Salam","0525-63-46-14"],
-["Alma Vita","ألما فيتا","N°8, imm. Atlas Manazil I, bd Al Mahdi Ben Abboud, en face d’Al Masjid Al Kabir, Hay El Houda","0528-32-33-77"],
-["Al Walidayne","الوالدين","Quartier El Hajeb, bloc 10, rue 25 n° 2, Tikiouine","0528-28-89-71"]];
+["Founty", "فونتي", "Av. Hassan II, à côté de la pâtisserie Tafarnoute", "0528-84-40-23"],
+["Cadi Ayad", "القاضي عياض", "Av. Cadi Ayad, quartier industriel, près de la Maison Renault", "0528-22-16-94"],
+["Les Parents", "الأبوين", "28 Av. Mehdi Ben Berka, Riad Salam, près de la cité Al Massira, derrière l'école hôtelière", "0528-23-09-42"],
+["Laazib", "العزيب", "Bloc 304 n° 22, face au dispensaire Laazib", "0528-22-09-74"],
+["Ibn Sina", "ابن سينا", "48 rue Zaizafoune, entre la mosquée Aboubaker Essidik et la Sté Sorepha, vers l'école Inbiaat", "0528-22-34-24"],
+["Zineb", "زينب", "Av. Errachidia, à côté de l'école Denis Diderot, Hay Mohammadi", "0528-23-10-44"],
+["Africane", "أفريقيا", "Hay Adrar Al Baraka, Imm. GH1 n° 5, Adrar", "0528-28-86-16"],
+["Borj Founty", "برج فونتي", "N° 5, immeuble Borj Founty, Haut Founty", "0528-38-15-39"],
+["Al Ikhlass", "الإخلاص", "N° 24 bis, av. Sidi Abdellah Ben Hssain, quartier Essalam", "0529-12-43-93"],
+["Mejjane", "مجان", "Secteur L n° 32, cité El Houda, derrière le lycée Ajdir", "0528-32-06-04"],
+["Bella", "بلا", "Bloc 13, rue 2, n° 20, Bir Anzarane, Tikiouine", "0528-28-40-84"]];
 const $=id=>document.getElementById(id);
 const pos=[[30.42629,-9.59988],[30.42844,-9.58072],[30.40762,-9.58081],[30.41813,-9.56467],[30.41307,-9.55428],[30.43108,-9.56543],[30.38952,-9.51075],[30.39296,-9.56088],[30.39074,-9.54555],[30.39908,-9.53937],[30.37318,-9.48848]];
-data.forEach((d,i)=>d.push(pos[i]));
-const PID=new Map(data.map((d,i)=>[d[0],["ChIJhw30xq-3sw0RzxEeczsWPKg", "ChIJQ6Wmh2e2sw0REg0PnNZdkKc", "ChIJsbiL5FK2sw0R3SI1RAcK44s", "ChIJ6dzCKji2sw0R958pdSNeNz0", "ChIJ98cjdS62sw0RM1jC2pUrBqY", "ChIJdY2qExW2sw0RdrCjfXZCPr8", "ChIJOz3zWYXJsw0RKaUZ8llKWTo", "ChIJY8Nv2NG3sw0RcRqhUSOjwKo", "ChIJwxOPU9-3sw0Rm6VBefozxoo", "ChIJze-4zCjIsw0REIaM_QHKyTw", "ChIJWceFRJvIsw0RyBuL4qwdw58"][i]]));
-const adr=["المحل رقم 07، إقامة بيتي بالاس، سيتي سويس","شارع الحاج الحبيب، أمام مركب خير الدين، قرب اتصالات المغرب (احشاش)، حي الموظفين","عمارة ابن زهر رقم 21، حي سيدي يوسف","شارع عبد الرحيم بوعبيد (الحمراء سابقا)، إقامة الزرقطوني رقم 22","أمام المسجد الكبير، حي الداخلة","خلف نادي موفينغ ومحطة طوطال، الحي المحمدي","المركز التجاري سيلا بارك (كارفور أدرار)","حي الوفاق رقم A/478، قرب حمام الوفاق، بنسركاو","عمارة 47 التضامن 2، حي السلام","رقم 8، عمارة أطلس المنازل 1، شارع المهدي بن عبود، أمام المسجد الكبير، الهدى","حي الحاجب، ب 10 زنقة 25 رقم 2، تكيوين"];
+const coord=[[30.4174945, -9.5963284], [30.4204341, -9.5806911], [30.4088285, -9.5702292], [30.4155603, -9.5717625], [30.4168701, -9.5517572], [30.4405323, -9.56022], [30.39119, -9.50339], [30.3989155, -9.5771913], [30.4021355, -9.5457659], [30.3951422, -9.5443591], [30.3745885, -9.5110684]];
+data.forEach((d,i)=>d.push(coord[i]));
+const PID=new Map(data.map((d,i)=>[d[0],["ChIJW0B3wfC2sw0RTsTp00wjmic", "ChIJS-6CBVu2sw0Ru8YWpUd3WF0", "ChIJD5DmAUu2sw0RPTniZ48t9FE", "ChIJ9YL5wki2sw0RDxz_oX59A4k", "ChIJ--jFPC-2sw0RHBnHq777Ao8", "ChIJ5YCX3BG2sw0RJWOR_tGc5Kw", "", "ChIJV20Qkp23sw0R41uSTe2v7ws", "ChIJGQrTB9a3sw0RTW2Cl9YGJPc", "ChIJlVJ9kifIsw0R6DfzVNA2vBY", "ChIJnzXJmXrIsw0RIt182pKnj8g"][i]]));
+const adr=["بجانب حلويات تفارنوت، شارع الحسن الثاني", "شارع القاضي عياض قرب رونو", "رقم 28، شارع المهدي بن بركة، رياض السلام قرب حي المسيرة خلف المدرسة الفندقية", "ب 304 ر 22 أمام مستوصف العزيب", "رقم 48، زنقة الزيزفون بين مسجد أبوبكر الصديق وشركة توزيع الأدوية صوريفا إتجاه مدرسة الإنبعاث", "شارع الرشيدية قرب مدرسة Denis Diderot حي المحمدي", "عمارة GH1 رقم 5 حي أدرار البركة، أدرار", "رقم 5 عمارة برج فونتي، فونتي العليا", "حي السلام قرب المحطة", "32 جناح \"ل\" حي الهدى وراء ثانوية أجدير", "بلوك 13 رقم 20 زنقة 2 بئرنزران تكوين"];
 data.forEach((d,i)=>d.push(adr[i]));
 const T={
-fr:{titre:"Pharmacies de garde à Agadir",maj:"Liste mise à jour chaque samedi matin.",periode:"Garde du 26/12/2026 à 13h00 au 03/01/2027 à 09h00, jours fériés compris (zone A). Salam, El Houda et Tikiouine : jusqu’au 02/01/2027 à 09h00.",perime:"Cette liste est périmée. La nouvelle liste n’est pas encore en ligne.",gps:"Trouver la plus proche de moi",lq:"Ou choisissez votre quartier",choisir:"Choisir…",approx:"Distances approximatives à vol d’oiseau.",cherche:"Recherche de votre position…",ok:"Pharmacies classées selon votre position.",echec:"Position indisponible. Choisissez votre quartier.",ph:"Pharmacie",app:"Appeler",carte:"Localisation sur Maps",proche:"La plus proche",q:["Cité Suisse","Les Amicales","Sidi Youssef","Secteur Abderrahim Bouabid","Cité Dakhla","Hay Mohammadi","Secteur Sela Park","Bensergao","Cité Salam","Hay El Houda","Tikiouine"],urg:["Protection civile","Police","Centre antipoison","Dentiste de garde (samedi et dimanche, 10h à 17h)"]},
-ar:{titre:"صيدليات الحراسة بأكادير",maj:"يتم تحديث اللائحة كل سبت صباحا.",periode:"الحراسة من 26/12/2026 على الساعة 13:00 إلى 03/01/2027 على الساعة 09:00، بما فيها أيام العطل (المنطقة A). السلام والهدى وتيكيوين: إلى 02/01/2027 على الساعة 09:00.",perime:"انتهت صلاحية هذه اللائحة. اللائحة الجديدة لم تنشر بعد.",gps:"ابحث عن أقرب صيدلية",lq:"أو اختر حيك",choisir:"اختر…",approx:"المسافات تقريبية وفي خط مستقيم.",cherche:"جاري تحديد موقعك…",ok:"تم ترتيب الصيدليات حسب موقعك.",echec:"تعذر تحديد الموقع. اختر حيك.",ph:"صيدلية",app:"اتصل",carte:"الموقع على الخريطة",proche:"الأقرب",q:["سيتي سويس","حي الموظفين","سيدي يوسف","شارع عبد الرحيم بوعبيد","حي الداخلة","الحي المحمدي","سيلا بارك","بنسركاو","حي السلام","حي الهدى","تيكيوين"],urg:["الوقاية المدنية","الشرطة","مركز محاربة التسمم","طبيب الأسنان المداوم (السبت والأحد من 10 إلى 17)"]},
-zgh:{titre:"ⵜⵉⵃⵓⵏⴰ ⵏ ⵉⵙⴰⴼⴰⵔⵏ ⵏ ⵜⵏⵓⴱⵜ ⴳ ⴰⴳⴰⴷⵉⵔ",maj:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⵔ ⵜⵜⴱⴷⴰⵍ ⴽⵔⴰⵢⴳⴰⵜ ⴰⵙⵉⴹⵢⴰⵙ ⵚⵚⴱⴰⵃ.",periode:"ⵜⴰⵏⵓⴱⵜ: ⵣⴳ 26/12/2026 (13:00) ⴰⵔ 03/01/2027 (09:00). (Zone A). Salam, El Houda, Tikiouine: ⴰⵔ 02/01/2027 (09:00).",perime:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⴷ ⵜⵣⵔⵉ.",gps:"ⴰⴼ ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",lq:"ⵏⵖⴷ ⵙⵜⵉ ⵍⵃⵓⵎⵜ ⵏⵏⴽ",choisir:"ⵙⵜⵉ…",approx:"ⵜⵉⵎⵣⵣⵓⵖⵉⵏ ⵙ ⵓⵇⵔⵔⴱ.",cherche:"ⴰⵔ ⵏⵙⵉⴳⴳⵉⵍ…",ok:"ⵜⵉⵃⵓⵏⴰ ⵜⵜⵓⵙⵎⴰⵍⴰⵏⵜ ⵙ ⵓⵇⵔⵔⴱ.",echec:"ⵓⵔ ⵏⵓⴼⵉ ⴰⴷⵖⴰⵔ ⵏⵏⴽ. ⵙⵜⵉ ⵍⵃⵓⵎⵜ.",ph:"ⵜⴰⵃⴰⵏⵓⵜ ⵏ ⵉⵙⴰⴼⴰⵔⵏ",app:"ⵖⵔ",carte:"ⵥⵔ ⴳ Maps",proche:"ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",urg:["Protection civile","Police","Centre antipoison","ⴰⴹⴱⵉⴱ ⵏ ⵜⵓⵖⵎⴰⵙ (10–17)"]}};
+fr:{titre:"Pharmacies de garde à Agadir",maj:"Liste mise à jour chaque samedi matin.",periode:"Garde du 02/01/2027 à 13h00 au 09/01/2027 à 09h00, jours fériés compris.",perime:"Cette liste est périmée. La nouvelle liste n’est pas encore en ligne.",gps:"Trouver la plus proche de moi",lq:"Ou choisissez votre quartier",choisir:"Choisir…",approx:"Distances approximatives à vol d’oiseau.",cherche:"Recherche de votre position…",ok:"Pharmacies classées selon votre position.",echec:"Position indisponible. Choisissez votre quartier.",ph:"Pharmacie",app:"Appeler",carte:"Localisation sur Maps",proche:"La plus proche",q:["Cité Suisse","Les Amicales","Sidi Youssef","Secteur Abderrahim Bouabid","Cité Dakhla","Hay Mohammadi","Secteur Sela Park","Bensergao","Cité Salam","Hay El Houda","Tikiouine"],urg:["Protection civile","Police","Centre antipoison","Dentiste de garde (samedi et dimanche, 10h à 17h)"]},
+ar:{titre:"صيدليات الحراسة بأكادير",maj:"يتم تحديث اللائحة كل سبت صباحا.",periode:"الحراسة من 02/01/2027 على الساعة 13:00 إلى 09/01/2027 على الساعة 09:00، بما فيها أيام العطل.",perime:"انتهت صلاحية هذه اللائحة. اللائحة الجديدة لم تنشر بعد.",gps:"ابحث عن أقرب صيدلية",lq:"أو اختر حيك",choisir:"اختر…",approx:"المسافات تقريبية وفي خط مستقيم.",cherche:"جاري تحديد موقعك…",ok:"تم ترتيب الصيدليات حسب موقعك.",echec:"تعذر تحديد الموقع. اختر حيك.",ph:"صيدلية",app:"اتصل",carte:"الموقع على الخريطة",proche:"الأقرب",q:["سيتي سويس","حي الموظفين","سيدي يوسف","شارع عبد الرحيم بوعبيد","حي الداخلة","الحي المحمدي","سيلا بارك","بنسركاو","حي السلام","حي الهدى","تيكيوين"],urg:["الوقاية المدنية","الشرطة","مركز محاربة التسمم","طبيب الأسنان المداوم (السبت والأحد من 10 إلى 17)"]},
+zgh:{titre:"ⵜⵉⵃⵓⵏⴰ ⵏ ⵉⵙⴰⴼⴰⵔⵏ ⵏ ⵜⵏⵓⴱⵜ ⴳ ⴰⴳⴰⴷⵉⵔ",maj:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⵔ ⵜⵜⴱⴷⴰⵍ ⴽⵔⴰⵢⴳⴰⵜ ⴰⵙⵉⴹⵢⴰⵙ ⵚⵚⴱⴰⵃ.",periode:"ⵜⴰⵏⵓⴱⵜ: ⵣⴳ 02/01/2027 (13:00) ⴰⵔ 09/01/2027 (09:00).",perime:"ⵜⴰⵍⴳⴰⵎⵜ ⴰⴷ ⵜⵣⵔⵉ.",gps:"ⴰⴼ ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",lq:"ⵏⵖⴷ ⵙⵜⵉ ⵍⵃⵓⵎⵜ ⵏⵏⴽ",choisir:"ⵙⵜⵉ…",approx:"ⵜⵉⵎⵣⵣⵓⵖⵉⵏ ⵙ ⵓⵇⵔⵔⴱ.",cherche:"ⴰⵔ ⵏⵙⵉⴳⴳⵉⵍ…",ok:"ⵜⵉⵃⵓⵏⴰ ⵜⵜⵓⵙⵎⴰⵍⴰⵏⵜ ⵙ ⵓⵇⵔⵔⴱ.",echec:"ⵓⵔ ⵏⵓⴼⵉ ⴰⴷⵖⴰⵔ ⵏⵏⴽ. ⵙⵜⵉ ⵍⵃⵓⵎⵜ.",ph:"ⵜⴰⵃⴰⵏⵓⵜ ⵏ ⵉⵙⴰⴼⴰⵔⵏ",app:"ⵖⵔ",carte:"ⵥⵔ ⴳ Maps",proche:"ⵜⴰⵏⵏⴰ ⵉⵇⵔⴱⵏ",urg:["Protection civile","Police","Centre antipoison","ⴰⴹⴱⵉⴱ ⵏ ⵜⵓⵖⵎⴰⵙ (10–17)"]}};
 T.zgh.q=T.fr.q;
 [["Talborjt","تالبرجت",30.42308,-9.59378],["Charaf","حي الشرف",30.43184,-9.59100],["Founty","فونتي",30.39607,-9.59239],["Cité Al Massira","حي المسيرة",30.41010,-9.56665],["Al Qods","حي القدس",30.41662,-9.55553],["Cité Tilila","تيليلا",30.39608,-9.51451],["Cité Adrar","حي أدرار",30.39119,-9.50339],["Anza","أنزا",30.45431,-9.65362],["Bouargane","بوركان",30.42457,-9.56387],["Amsernat","أمسرنات",30.41519,-9.57500],["Cité Iligh","حي إليغ",30.44061,-9.58821],["Al Wifaq","حي الوفاق",30.39320,-9.56370],["Al Farah","حي الفرح",30.39810,-9.56250],["Haut Founty","فونتي العليا",30.39944,-9.57817],["Tassila","تاسيلا",30.38956,-9.52563],["Battoir","الباطوار",30.41228,-9.58543],["Islane","إسلان",30.43626,-9.56418]].forEach(([f,a,la,lo])=>{T.fr.q.push(f);T.ar.q.push(a);pos.push([la,lo])});
 let L="fr",gps=null,prec=0,veille=null;
@@ -236,7 +237,7 @@ L=x;const t=T[x],r=document.documentElement;
 r.lang=x;r.dir=x==="ar"?"rtl":"ltr";document.title=t.titre;
 ["titre","maj","periode","gps","lq","approx"].forEach(k=>$(k).textContent=t[k]);
 $("signaler").textContent=L==="ar"?"⚠️ الإبلاغ عن خطأ":"⚠️ Signaler une erreur";
-if(Date.now()>Date.parse("2027-01-03T09:00:00+01:00"))$("periode").textContent=t.perime;
+if(Date.now()>Date.parse("2027-01-09T09:00:00+00:00"))$("periode").textContent=t.perime;
 $("date").textContent=x==="zgh"?new Date().toLocaleDateString("fr-FR"):new Date().toLocaleDateString(x==="ar"?"ar-MA":"fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 const v=$("q").value;$("q").replaceChildren(new Option(t.choisir,""),...t.q.map((n,i)=>new Option(n,i)).sort((a,b)=>a.text.localeCompare(b.text,L==="ar"?"ar":"fr")));$("q").value=v;
 const nums=[["150","150"],["190","190"],["0537686464","05 37 68 64 64"],["0608111211","06 08 11 12 11"]];
@@ -260,7 +261,8 @@ gps=[p.coords.latitude,p.coords.longitude];$("q").value="";$("msg").textContent=
 const id=veille;setTimeout(()=>{if(veille===id){stop();if(best===Infinity)echec()}},25000);
 };
 // idées : liens, partage, badge, Google Sheets
-data.forEach((d,i)=>d[6]=i<8?"2027-01-03T09:00:00+00:00":"2027-01-02T09:00:00+00:00");
+const FIN="2027-01-09T09:00:00+00:00";
+data.forEach(d=>d[6]=FIN);
 // Collez ici le lien CSV publié de votre Google Sheets
 const SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vSQf0ni-zKx3zyK1qYr2IyaBR7FmvNj57EAgIkCXuQzhHmVmHydg6Nbwg0i6VTmLTA-OopXtYCkTsiM/pub?output=csv";
 function lire(csv){
@@ -275,7 +277,7 @@ const g=(fin||"").match(/^(\d{4})-(\d\d?)-(\d\d?)[ T](\d\d?)[:h](\d\d)/);
 const f=g?`${g[1]}-${z(g[2])}-${z(g[3])}T${z(g[4])}:${g[5]}:00+00:00`:m?`${m[3]}-${z(m[2])}-${z(m[1])}T${z(m[4])}:${m[5]}:00+00:00`:(fin||"").replace(" ","T")+":00+00:00";
 return[n,ar||n,a,tel,[parseFloat((la||"").replace(",",".")),parseFloat((lo||"").replace(",","."))],aa||a,f]})
 .filter(d=>d[0]&&d[3]&&d[4][0]>29&&d[4][0]<32&&d[4][1]>-11&&d[4][1]<-8&&isFinite(Date.parse(d[6])))}
-function appliquer(csv){const l=lire(csv);if(!l.length)return;data.splice(0,data.length,...l);
+function appliquer(csv){const l=lire(csv);if(!l.length||Math.max(...l.map(d=>Date.parse(d[6])))<Date.parse(FIN))return;data.splice(0,data.length,...l);
 for(const k in T)T[k].periode="";langue(L)}
 langue("fr");
 if(SHEET){try{const s=localStorage.getItem("liste");if(s)appliquer(s)}catch{}
